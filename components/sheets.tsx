@@ -1,7 +1,9 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { site } from "@/lib/site";
+import { focusJoin, requestJoinFocus } from "@/lib/join-signup";
 import { Sheet } from "./live-sky/sheet";
 import { Icon } from "./live-sky/icons";
 import { ContactForm } from "./contact-form";
@@ -39,14 +41,17 @@ export function SheetsProvider({ children }: { children: ReactNode }) {
   const onOpenChange = (isOpen: boolean) => !isOpen && close();
 
   // Shop's "Get notified": close the sheet, then once it has slid away bring the
-  // home page's signup into view and put the cursor in it.
+  // home page's signup into view and put the cursor in it. Every other page goes home
+  // for it, and the signup takes focus when it arrives (lib/join-signup.ts).
+  const router = useRouter();
   const getNotified = () => {
     close();
-    window.setTimeout(() => {
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      document.getElementById("join")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-      document.getElementById("join-email")?.focus({ preventScroll: true });
-    }, 400);
+    if (!document.getElementById("join")) {
+      requestJoinFocus();
+      router.push("/#join");
+      return;
+    }
+    window.setTimeout(focusJoin, 400);
   };
 
   return (

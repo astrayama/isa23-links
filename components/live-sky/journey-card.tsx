@@ -2,8 +2,9 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotion } from "./use-reduced-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { z } from "zod";
+import { focusJoin, takeJoinFocus } from "@/lib/join-signup";
 import { Icon } from "./icons";
 import { stagger } from "./stagger";
 
@@ -18,6 +19,11 @@ export function JourneyCard({ i = 7 }: { i?: number }) {
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Arrived from another page's "Get notified": take the focus it asked for.
+  useEffect(() => {
+    if (takeJoinFocus()) focusJoin();
+  }, []);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();

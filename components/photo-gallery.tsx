@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import * as Dialog from "@radix-ui/react-dialog";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotion } from "./live-sky/use-reduced-motion";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { collections, type Photo } from "@/lib/photos";
 import { Icon } from "./live-sky/icons";

@@ -1,7 +1,8 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { AnimatePresence, motion, useDragControls, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useDragControls } from "framer-motion";
+import { useReducedMotion } from "./use-reduced-motion";
 import { useRef, type ReactNode } from "react";
 import { createReturnFocus } from "@/lib/return-focus";
 

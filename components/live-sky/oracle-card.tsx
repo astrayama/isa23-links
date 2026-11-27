@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "./use-reduced-motion";
 import { useRef, useState, type CSSProperties } from "react";
 import { getDailyCard, type OracleCard as Card } from "@/lib/oracle";
 import { site } from "@/lib/site";

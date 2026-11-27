@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- Discord CDN emoji, album art and nameplate */
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "./use-reduced-motion";
 import { useRef, type CSSProperties, type ReactNode } from "react";
 import type { AnimatedAsset } from "@/lib/discord";
 import { activePlatforms, platformText, STATUS, usePresence } from "./presence";

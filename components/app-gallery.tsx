@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "./live-sky/use-reduced-motion";
 import { apps, appTags, type AppEntry, type AppTag } from "@/lib/apps";
 import { Icon } from "./live-sky/icons";
 import { stagger } from "./live-sky/stagger";

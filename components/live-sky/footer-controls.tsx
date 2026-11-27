@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "./use-reduced-motion";
 import type { SkyChoice } from "@/lib/sky";
 import { site } from "@/lib/site";
 import { useAmbience } from "./ambience";

@@ -23,10 +23,10 @@ const PURPOSES = [
   { value: "other", label: "Other" },
 ];
 
-/** The contact form, shown in the Contact sheet. `purpose` preselects the dropdown. */
-export function ContactForm({ purpose = "", onSent }: { purpose?: string; onSent: () => void }) {
+/** The contact form, shown in the Contact sheet. `purpose` preselects the dropdown; `message` prefills the message. */
+export function ContactForm({ purpose = "", message = "", onSent }: { purpose?: string; message?: string; onSent: () => void }) {
   const id = useId();
-  const [form, setForm] = useState({ name: "", email: "", purpose, message: "", company: "" });
+  const [form, setForm] = useState({ name: "", email: "", purpose, message, company: "" });
   const [submitting, setSubmitting] = useState(false);
 
   const submit = async (e: React.FormEvent) => {

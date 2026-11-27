@@ -12,7 +12,7 @@ import { AccessActions } from "./access-actions";
 // Every bottom sheet on the site, opened from cards and the dock.
 export type SheetRequest =
   | { name: "podcast" }
-  | { name: "contact"; purpose?: string }
+  | { name: "contact"; purpose?: string; message?: string }
   | { name: "shop" }
   | { name: "access"; link: { key: string; label: string } };
 
@@ -30,10 +30,15 @@ export function SheetsProvider({ children }: { children: ReactNode }) {
   // Kept after closing so a sheet's content stays put while it slides away.
   const [accessLink, setAccessLink] = useState({ key: "", label: "" });
   const [purpose, setPurpose] = useState<string | undefined>();
+  // An access request names its link in the message, so Isa knows which one was asked for.
+  const [message, setMessage] = useState<string | undefined>();
 
   const open = useCallback((req: SheetRequest) => {
     if (req.name === "access") setAccessLink(req.link);
-    if (req.name === "contact") setPurpose(req.purpose);
+    if (req.name === "contact") {
+      setPurpose(req.purpose);
+      setMessage(req.message);
+    }
     setCurrent(req.name);
   }, []);
   const close = useCallback(() => setCurrent(null), []);
@@ -81,7 +86,7 @@ export function SheetsProvider({ children }: { children: ReactNode }) {
         title="Contact"
         text="say hello, collaborate, or ask for access"
       >
-        <ContactForm purpose={purpose} onSent={close} />
+        <ContactForm purpose={purpose} message={message} onSent={close} />
       </Sheet>
 
       <Sheet
@@ -109,7 +114,7 @@ export function SheetsProvider({ children }: { children: ReactNode }) {
       >
         <AccessActions
           link={accessLink}
-          onEmail={() => open({ name: "contact", purpose: "access" })}
+          onEmail={() => open({ name: "contact", purpose: "access", message: `Hi Isa! I'd like access to your ${accessLink.label}.` })}
           onClose={close}
         />
       </Sheet>

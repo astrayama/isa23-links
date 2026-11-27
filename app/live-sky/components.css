@@ -42,7 +42,9 @@ body { margin: 0; font-family: var(--font-sans); color: var(--body); -webkit-fon
 /* ---- glass and type ---- */
 .ls-card { width: 100%; max-width: 354px; background: var(--glass); border: 1px solid var(--glass-line); border-radius: var(--radius-card);
   backdrop-filter: blur(var(--blur-glass)) saturate(150%);
-  box-shadow: var(--shadow-card); padding: var(--space-5); }
+  box-shadow: var(--shadow-card); padding: var(--space-5);
+  /* A bare URL or other long token breaks inside the card instead of widening the page. */
+  overflow-wrap: anywhere; }
 .ls-label { font: 600 10.5px/1 var(--font-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--label); }
 .ls-title { font: 400 22px/1.15 var(--font-serif); color: var(--ink); margin: 0; }
 .ls-hair { height: 1px; background: var(--hairline); margin: 14px 0; border: 0; }

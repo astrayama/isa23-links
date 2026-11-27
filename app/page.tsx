@@ -1,18 +1,15 @@
 import { site, sameAs } from "@/lib/site";
 import { lockedLinks, primaryLinks, screenSageApps } from "@/lib/links";
 import { getDiscordProfile } from "@/lib/discord";
-import { getActiveQuests } from "@/lib/side-quests/fetch";
-import { getNowUpdated } from "@/lib/now-updated";
 import { ProfileHero } from "@/components/prism/hero";
 import { AppShelf } from "@/components/prism/apps";
 import { ListGroup, ListRow } from "@/components/prism/list";
 import { PodcastEmbed } from "@/components/podcast-embed";
 import { OracleCard } from "@/components/oracle-card";
-import { NowList, NowNotes, NowWidget, WritingWidget } from "@/components/now-strip";
 import { DiscordProfileCard } from "@/components/discord-profile-card";
 import { PageSettings } from "@/components/page-settings";
 
-// Re-render at most hourly so the Now list picks up side-quest edits without a redeploy.
+// Re-render at most hourly so the Discord profile stays fresh.
 export const revalidate = 3600;
 
 const jsonLd = {
@@ -25,11 +22,7 @@ const jsonLd = {
 };
 
 export default async function Home() {
-  const [quests, profile, nowUpdated] = await Promise.all([
-    getActiveQuests(),
-    getDiscordProfile(),
-    getNowUpdated(),
-  ]);
+  const profile = await getDiscordProfile();
 
   return (
     <main className="pg-page">
@@ -46,8 +39,6 @@ export default async function Home() {
 
       <div className="pg-widgets">
         <PodcastEmbed i={1} />
-        <NowWidget i={2} quests={quests} />
-        <WritingWidget i={3} />
         <OracleCard i={4} />
       </div>
 
@@ -60,9 +51,6 @@ export default async function Home() {
       />
 
       <DiscordProfileCard i={6} profile={profile} />
-
-      <NowList i={7} quests={quests} />
-      <NowNotes i={8} updated={nowUpdated} />
 
       <ListGroup i={9} header="Explore">
         {primaryLinks.map((link) => (

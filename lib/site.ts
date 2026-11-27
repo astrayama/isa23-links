@@ -15,8 +15,27 @@ export const site = {
     youtube: "https://www.youtube.com/@screenseiji",
     tiktok: "https://www.tiktok.com/@screenseiji",
     instagram: "https://www.instagram.com/screenseiji/",
-    website: "https://screenseiji.vercel.app/",
+    website: "https://www.screenseiji.com",
+    kofi: "https://ko-fi.com/screenseiji",
   },
+
+  // Readings are booked on Screen Sage; the Daily Oracle card and the dock lead here.
+  tarot: "https://www.screenseiji.com/tarot",
+  reading: { ask: "Want the full reading?", price: "Written, video or live · from $10" },
+  // "View all quests" on the Now card.
+  sideQuests: "https://www.screenseiji.com/side-quests",
+
+  anicca: {
+    name: "Anicca",
+    label: "Chakra tracker · iPhone",
+    tagline: "Read your energy. Notice your patterns.",
+    chips: ["Free to start", "Mood & energy journal"],
+    cta: "Get Anicca on iPhone",
+    href: "https://apps.apple.com/us/app/anicca-chakra-tracker/id6832098125",
+  },
+
+  // The footer's Ambience track. Loads only when someone turns it on.
+  ambienceSrc: "/audio/ambience.m4a",
 
   podcast: {
     name: "Seeker's Soliloquy",

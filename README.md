@@ -50,7 +50,7 @@ Almost everything lives in `lib/` so you rarely touch components:
 - `lib/links.ts` — Explore, Private and Screen Sage shelf links (each with a glyph and tile colour)
 - `lib/apps.ts` — the software gallery (names, blurbs, tags)
 - `lib/oracle.ts` — the Daily Oracle deck
-- `lib/now.ts` — the Writing widget and the Watching / Seeking rows. Their "As of" date is this file's last commit, read from GitHub (`lib/now-updated.ts`), so there's no date to edit. The quests above them come live from screenseiji's side quests file.
+- `lib/now.ts` — the Now card: the quests (title, one line that may hold `[text](url)` links, an optional link and dot colour) and the Watching / Seeking / Building rows. The "As of" date is this file's last commit, read from GitHub (`lib/now-updated.ts`), so there's no date to edit.
 - `lib/photos.ts` — photo album collections + captions
 
 ## Notes

@@ -130,3 +130,61 @@ img.ls-s-icon { object-fit: cover; display: block; }
 .ls-404 { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
 .ls-404 .ls-page-title, .ls-404 .ls-copy { margin: 0; }
 .ls-404 .ls-btn-strong { margin-top: 8px; }
+
+/* Wide subpages: the header card spans the grid instead of the phone column. */
+.ls-page--wide > .ls-page-head { max-width: none; }
+
+/* Software: filter chips over a one- or two-column grid of app cards. */
+.ls-sw-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ls-sw-filters .ls-chip { cursor: pointer; transition: transform 160ms ease, background-color .25s ease, color .25s ease; }
+.ls-sw-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-4); }
+@media (min-width: 640px) { .ls-sw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ls-sw-card { max-width: none; height: 100%; display: flex; flex-direction: column; }
+.ls-sw-head { display: flex; align-items: center; gap: 12px; }
+.ls-sw-name { min-width: 0; }
+.ls-sw-name .ls-label { margin: 6px 0 0; }
+.ls-app-tile { width: 52px; height: 52px; flex: none; display: grid; place-items: center; border-radius: var(--radius-icon);
+  background: var(--glass-inset); border: 1px solid var(--hairline); color: var(--ink); }
+.ls-sw-card > .ls-copy { margin-top: 12px; }
+.ls-sw-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 16px; }
+
+/* Photo album: each collection under its heading, photos in balanced columns. */
+.ls-album { width: 100%; }
+.ls-album + .ls-album { margin-top: var(--space-4); }
+.ls-album-head { text-align: center; margin-bottom: 14px; }
+.ls-album-head .ls-row-line { margin-top: 4px; }
+.ls-photos { columns: 1; column-gap: 12px; }
+@media (min-width: 640px) { .ls-photos { columns: 2; } }
+@media (min-width: 1024px) { .ls-photos { columns: 3; } }
+.ls-photo { position: relative; display: block; width: 100%; margin: 0 0 12px; padding: 0; overflow: hidden; break-inside: avoid; cursor: zoom-in;
+  border: 1px solid var(--glass-line); border-radius: var(--radius-link); background: var(--glass); box-shadow: var(--shadow-card); }
+.ls-photo img { display: block; width: 100%; height: auto; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.ls-photo:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.ls-photo__cap { position: absolute; left: 12px; bottom: 12px; display: block; max-width: calc(100% - 24px); line-height: 30px; overflow: hidden; text-overflow: ellipsis;
+  pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .25s ease, transform .25s ease;
+  backdrop-filter: blur(12px); }
+.ls-photo:focus-visible .ls-photo__cap { opacity: 1; transform: none; }
+@media (hover: hover) {
+  .ls-photo:hover img { transform: scale(1.04); }
+  .ls-photo:hover .ls-photo__cap { opacity: 1; transform: none; }
+}
+
+/* The viewer: the photo on a dimmed night sky, with round glass buttons. */
+.ls-viewer__scrim { position: fixed; inset: 0; z-index: 60; background: rgba(14,6,66,.82); backdrop-filter: blur(18px); }
+.ls-viewer { position: fixed; inset: 0; z-index: 61; display: flex; align-items: center; justify-content: center; padding: 64px 16px; outline: none; }
+.ls-viewer__btn { position: absolute; z-index: 1; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 0; cursor: pointer;
+  background: rgba(255,255,255,.16); color: #fff; backdrop-filter: blur(12px); }
+.ls-viewer__btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.ls-viewer__close { top: calc(16px + env(safe-area-inset-top)); right: 16px; }
+.ls-viewer__prev, .ls-viewer__next { top: calc(50% - 22px); }
+.ls-viewer__prev { left: 8px; }
+.ls-viewer__next { right: 8px; }
+@media (min-width: 640px) { .ls-viewer__prev { left: 24px; } .ls-viewer__next { right: 24px; } }
+.ls-viewer__figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 92vw; }
+.ls-viewer__img { display: block; width: auto; height: auto; max-width: 92vw; max-height: 78vh; object-fit: contain;
+  border-radius: var(--radius-link); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+.ls-viewer__cap { font: var(--text-text-body); color: #fff; text-align: center; max-width: 60ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-photo:hover img { transform: none; }
+}

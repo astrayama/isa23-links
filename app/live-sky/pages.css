@@ -1,2 +1,36 @@
-/* Live Sky subpages: the page header, prose and the wide layouts for Software and the
-   photo album. Filled in with those pages. */
+/* Live Sky beyond the home page's cards: bottom sheets and the forms inside them.
+   Subpage layouts (page header, prose, Software, the photo album) join them later. */
+
+/* ---- sheets ---- */
+.ls-sheet { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
+.ls-sheet__scrim { position: fixed; inset: 0; z-index: 50; background: rgba(14,6,66,.28); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.ls-sheet__panel { pointer-events: auto; position: relative; width: 100%; max-width: 430px; max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 10px var(--space-5) calc(var(--space-5) + env(safe-area-inset-bottom)); border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--glass); border: 1px solid var(--glass-line); border-bottom: 0; box-shadow: var(--shadow-dock); color: var(--body); outline: none;
+  backdrop-filter: blur(var(--blur-dock)) saturate(160%); -webkit-backdrop-filter: blur(var(--blur-dock)) saturate(160%); }
+/* A wider grab area than the grabber itself. */
+.ls-sheet__handle { margin: -10px calc(-1 * var(--space-5)) 0; padding: 10px 0 4px; cursor: grab; touch-action: none; }
+.ls-sheet__handle:active { cursor: grabbing; }
+.ls-sheet__grabber { width: 38px; height: 5px; border-radius: 3px; background: var(--muted); opacity: .45; margin: 0 auto 12px; }
+.ls-sheet__title { text-align: center; }
+.ls-sheet__text { margin: 6px 0 18px; text-align: center; text-wrap: balance; }
+.ls-sheet__actions { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
+.ls-sheet__more { margin: var(--space-4) 0 0; text-align: center; }
+.ls-sheet__embed { display: block; width: 100%; border: 0; border-radius: var(--radius-control); box-shadow: var(--shadow-art); }
+.ls-textbtn { background: none; border: 0; padding: 4px 2px; cursor: pointer; }
+.ls-textbtn:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- forms ---- */
+.ls-form { display: flex; flex-direction: column; gap: var(--space-3); text-align: left; }
+.ls-form__field { display: flex; flex-direction: column; gap: 6px; }
+.ls-field-label { font: 600 12px/1 var(--font-sans); color: var(--ink); padding: 0 2px; }
+.ls-form .ls-field { flex: none; width: 100%; }
+textarea.ls-field { height: auto; min-height: 120px; padding: 12px 14px; line-height: 1.5; resize: vertical; }
+select.ls-field { -webkit-appearance: none; appearance: none; padding-right: 36px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+.ls-field:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.ls-field:disabled, .ls-btn-strong:disabled, .ls-go:disabled { opacity: .6; cursor: default; }
+/* iOS zooms into any field under 16px when it takes focus. */
+@media (hover: none) and (pointer: coarse) { .ls-field { font-size: 16px; } }
+.ls-hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

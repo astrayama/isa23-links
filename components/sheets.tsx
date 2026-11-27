@@ -2,17 +2,15 @@
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import { site } from "@/lib/site";
-import { Sheet } from "./prism/sheet";
+import { Sheet } from "./live-sky/sheet";
+import { Icon } from "./live-sky/icons";
 import { ContactForm } from "./contact-form";
-import { JourneyForm } from "./journey-form";
 import { AccessActions } from "./access-actions";
-import { Button } from "./prism/glass";
 
-// Every bottom sheet on the site, opened from rows, widgets and the dock.
+// Every bottom sheet on the site, opened from cards and the dock.
 export type SheetRequest =
   | { name: "podcast" }
   | { name: "contact"; purpose?: string }
-  | { name: "journey" }
   | { name: "shop" }
   | { name: "access"; link: { key: string; label: string } };
 
@@ -40,6 +38,17 @@ export function SheetsProvider({ children }: { children: ReactNode }) {
   const ctx = useMemo(() => ({ open, close }), [open, close]);
   const onOpenChange = (isOpen: boolean) => !isOpen && close();
 
+  // Shop's "Get notified": close the sheet, then once it has slid away bring the
+  // home page's signup into view and put the cursor in it.
+  const getNotified = () => {
+    close();
+    window.setTimeout(() => {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("join")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      document.getElementById("join-email")?.focus({ preventScroll: true });
+    }, 400);
+  };
+
   return (
     <SheetsContext.Provider value={ctx}>
       {children}
@@ -57,7 +66,7 @@ export function SheetsProvider({ children }: { children: ReactNode }) {
           height={352}
           loading="lazy"
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          className="block rounded-sm border-0 shadow-[var(--shadow-icon)]"
+          className="ls-sheet__embed"
         />
       </Sheet>
 
@@ -71,25 +80,19 @@ export function SheetsProvider({ children }: { children: ReactNode }) {
       </Sheet>
 
       <Sheet
-        open={current === "journey"}
-        onOpenChange={onOpenChange}
-        title="Join the journey"
-        text="Occasional dispatches from the seeker: new episodes, software, and stray thoughts on science & spirit."
-      >
-        <JourneyForm />
-      </Sheet>
-
-      <Sheet
         open={current === "shop"}
         onOpenChange={onOpenChange}
         title="Coming soon on Shopify"
         text="The Screen Sage shop is moving to Shopify. Join the journey to hear when it opens."
       >
-        <div className="pg-sheet__actions">
-          <Button variant="filled" icon="send" onClick={() => open({ name: "journey" })}>
+        <div className="ls-sheet__actions">
+          <button type="button" className="ls-btn-strong ls-press" onClick={getNotified}>
+            <Icon name="mail" size={17} />
             Get notified
-          </Button>
-          <Button onClick={close}>Not now</Button>
+          </button>
+          <button type="button" className="ls-chip ls-press" onClick={close}>
+            Not now
+          </button>
         </div>
       </Sheet>
 

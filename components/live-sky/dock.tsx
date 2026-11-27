@@ -1,0 +1,32 @@
+"use client";
+
+import { site } from "@/lib/site";
+import { useSheets } from "@/components/sheets";
+import { Icon } from "./icons";
+
+/** The floating dock on every page: book a reading (the one pink button), Discord, contact, shop. */
+export function Dock() {
+  const { open } = useSheets();
+  return (
+    <nav aria-label="Quick links" className="ls-dock ls-dock--fixed">
+      <a
+        className="ls-primary ls-press"
+        href={site.tarot}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Book a tarot reading"
+      >
+        <Icon name="tarot-card" size={22} />
+      </a>
+      <a className="ls-press" href={site.discord.invite} target="_blank" rel="noopener noreferrer" aria-label="Join the Discord server">
+        <Icon name="brand-discord" size={20} />
+      </a>
+      <button type="button" className="ls-press" aria-label="Contact" onClick={() => open({ name: "contact" })}>
+        <Icon name="mail" size={21} />
+      </button>
+      <button type="button" className="ls-press" aria-label="Shop" onClick={() => open({ name: "shop" })}>
+        <Icon name="shopping-bag" size={21} />
+      </button>
+    </nav>
+  );
+}

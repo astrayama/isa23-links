@@ -91,13 +91,6 @@ export default async function Home() {
           color="mint"
           sheet={{ name: "contact" }}
         />
-        <ListRow
-          title="Join the journey"
-          subtitle="new episodes, software & reflections"
-          glyph="send"
-          color="violet"
-          sheet={{ name: "journey" }}
-        />
       </ListGroup>
 
       <p className="pg-footnote footnote">⟡ made with cosmic energy by isa23 ⟡</p>

@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element -- the cover comes from Spotify's CDN (or the local fallback) */
+import Image from "next/image";
 import { site } from "@/lib/site";
 import { SheetTrigger } from "@/components/sheets";
 import { Icon, type IconName } from "./icons";
@@ -15,7 +15,8 @@ export function PodcastCard({ cover, i = 9 }: { cover: string; i?: number }) {
   return (
     <section className="ls-card ls-reveal" style={stagger(i)} aria-labelledby="podcast-title">
       <div className="ls-pod">
-        <img src={cover} alt={`${site.podcast.name} cover art`} width={84} height={84} className="ls-pod-art" decoding="async" />
+        {/* Through the image optimizer: the browser asks this site, never Spotify's CDN. */}
+        <Image src={cover} alt={`${site.podcast.name} cover art`} width={84} height={84} sizes="84px" className="ls-pod-art" />
         <div>
           <div className="ls-label">Podcast</div>
           <h2 className="ls-title ls-app-title" id="podcast-title">

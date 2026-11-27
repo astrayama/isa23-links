@@ -30,7 +30,7 @@ export function PodcastCard({ cover, i = 9 }: { cover: string; i?: number }) {
         </SheetTrigger>
         {PLATFORMS.map((p) => (
           <a key={p.label} className="ls-chip ls-press" href={p.href} target="_blank" rel="noopener noreferrer">
-            <Icon name={p.icon} size={15} /> {p.label}
+            <Icon name={p.icon} size={14} /> {p.label}
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         ))}

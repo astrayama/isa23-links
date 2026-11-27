@@ -3,15 +3,21 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion, useDragControls, useReducedMotion } from "framer-motion";
 import { useRef, type ReactNode } from "react";
+import { createReturnFocus } from "@/lib/return-focus";
 
 // A soft spring for the sheet: settles in about 600ms with a little give.
 const SPRING = { type: "spring", duration: 0.6, bounce: 0.18 } as const;
+
+// One for every sheet on the page, so a sheet opened from inside another hands focus back
+// to whatever opened the first.
+const returnFocus = createReturnFocus<HTMLElement>();
 
 /**
  * A bottom sheet on Live Sky glass: grabber, title, a short line of text and whatever
  * actions or form it holds. It slides up over a dimmed page and closes on the scrim,
  * Escape, or a drag down on the grabber. Radix handles the focus trap, scroll lock and
- * labelling. Under reduced motion it fades instead of sliding.
+ * labelling; closing puts focus back on whatever opened it (lib/return-focus.ts). Under
+ * reduced motion it fades instead of sliding.
  */
 export function Sheet({
   open,
@@ -52,7 +58,16 @@ export function Sheet({
                 // Focus the sheet, not its first field, so phones don't pop the keyboard on open.
                 onOpenAutoFocus={(e) => {
                   e.preventDefault();
+                  const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+                  returnFocus.opened(active, !!active?.closest(".ls-sheet__panel"));
                   panel.current?.focus();
+                }}
+                // Runs once this sheet has left the page, so any panel still here is another
+                // sheet's, and focus anywhere but <body> was put there on purpose.
+                onCloseAutoFocus={(e) => {
+                  e.preventDefault();
+                  const taken = !!document.activeElement && document.activeElement !== document.body;
+                  returnFocus.closed(!!document.querySelector(".ls-sheet__panel"), taken)?.focus();
                 }}
               >
                 <motion.div

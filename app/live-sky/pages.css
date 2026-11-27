@@ -41,6 +41,8 @@ select.ls-field { -webkit-appearance: none; appearance: none; padding-right: 36p
 .ls-app-tagline { margin-top: 4px; }
 .ls-pod-art { display: block; object-fit: cover; }
 .ls-pod-row .ls-chip { text-decoration: none; }
+/* Play and three chips need about 323px; narrower than a 390px phone, the last chip wraps. */
+@media (max-width: 380px) { .ls-pod-row { flex-wrap: wrap; row-gap: 8px; } }
 .ls-link-label { text-align: center; }
 
 /* Discord: the real banner at its own shape, the decorated avatar overlapping it. */

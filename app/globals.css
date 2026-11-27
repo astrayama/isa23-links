@@ -11,16 +11,6 @@
   }
 }
 
-@layer utilities {
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-}
-
 /* Respect prefers-reduced-motion: calm everything down. */
 @media (prefers-reduced-motion: reduce) {
   *,

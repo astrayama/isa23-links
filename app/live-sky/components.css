@@ -35,13 +35,13 @@ body { margin: 0; font-family: var(--font-sans); color: var(--body); -webkit-fon
 .ls-shooting { position: fixed; left: 0; top: 0; z-index: -2; width: 120px; height: 2px; border-radius: 2px; opacity: 0; pointer-events: none;
   background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.95)); transform-origin: 100% 50%; }
 .ls-fade { position: fixed; left: 0; right: 0; top: 0; height: 64px; z-index: 5; pointer-events: none; background: var(--fade);
-  backdrop-filter: blur(var(--blur-fade)); -webkit-backdrop-filter: blur(var(--blur-fade));
+  backdrop-filter: blur(var(--blur-fade));
   -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
 .ls-col { width: 100%; max-width: 354px; display: flex; flex-direction: column; gap: var(--space-4); }
 
 /* ---- glass and type ---- */
 .ls-card { width: 100%; max-width: 354px; background: var(--glass); border: 1px solid var(--glass-line); border-radius: var(--radius-card);
-  backdrop-filter: blur(var(--blur-glass)) saturate(150%); -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(150%);
+  backdrop-filter: blur(var(--blur-glass)) saturate(150%);
   box-shadow: var(--shadow-card); padding: var(--space-5); }
 .ls-label { font: 600 10.5px/1 var(--font-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--label); }
 .ls-title { font: 400 22px/1.15 var(--font-serif); color: var(--ink); margin: 0; }
@@ -126,7 +126,7 @@ body { margin: 0; font-family: var(--font-sans); color: var(--body); -webkit-fon
 /* ---- link row ---- */
 .ls-link { position: relative; display: flex; align-items: center; justify-content: center; height: 56px; padding: 0 18px; border-radius: var(--radius-link);
   width: 100%; max-width: 354px; text-decoration: none; background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--shadow-card);
-  backdrop-filter: blur(var(--blur-glass)) saturate(150%); -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(150%); }
+  backdrop-filter: blur(var(--blur-glass)) saturate(150%); }
 .ls-link-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--ink); display: grid; }
 .ls-link-label { font: 500 14.5px/1 var(--font-sans); color: var(--ink); }
 
@@ -162,7 +162,7 @@ body { margin: 0; font-family: var(--font-sans); color: var(--body); -webkit-fon
 
 /* ---- dock ---- */
 .ls-dock { display: inline-flex; gap: 10px; padding: 9px; border-radius: var(--radius-card); background: var(--glass); border: 1px solid var(--glass-line);
-  backdrop-filter: blur(var(--blur-dock)) saturate(160%); -webkit-backdrop-filter: blur(var(--blur-dock)) saturate(160%); box-shadow: var(--shadow-dock); }
+  backdrop-filter: blur(var(--blur-dock)) saturate(160%); box-shadow: var(--shadow-dock); }
 .ls-dock :is(a, button) { width: 50px; height: 50px; border-radius: var(--radius-icon); display: grid; place-items: center; color: var(--ink); background: var(--chip); border: 1px solid var(--chip-line); }
 .ls-dock .ls-primary { background: var(--brand-pink); color: var(--on-pink); border-color: transparent; }
 .ls-dock--fixed { position: fixed; left: 50%; bottom: calc(var(--space-6) + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 40; }

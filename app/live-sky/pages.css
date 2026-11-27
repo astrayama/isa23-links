@@ -3,11 +3,11 @@
 
 /* ---- sheets ---- */
 .ls-sheet { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
-.ls-sheet__scrim { position: fixed; inset: 0; z-index: 50; background: rgba(14,6,66,.28); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.ls-sheet__scrim { position: fixed; inset: 0; z-index: 50; background: rgba(14,6,66,.28); backdrop-filter: blur(4px); }
 .ls-sheet__panel { pointer-events: auto; position: relative; width: 100%; max-width: 430px; max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain;
   padding: 10px var(--space-5) calc(var(--space-5) + env(safe-area-inset-bottom)); border-radius: var(--radius-card) var(--radius-card) 0 0;
   background: var(--glass); border: 1px solid var(--glass-line); border-bottom: 0; box-shadow: var(--shadow-dock); color: var(--body); outline: none;
-  backdrop-filter: blur(var(--blur-dock)) saturate(160%); -webkit-backdrop-filter: blur(var(--blur-dock)) saturate(160%); }
+  backdrop-filter: blur(var(--blur-dock)) saturate(160%); }
 /* A wider grab area than the grabber itself. */
 .ls-sheet__handle { margin: -10px calc(-1 * var(--space-5)) 0; padding: 10px 0 4px; cursor: grab; touch-action: none; }
 .ls-sheet__handle:active { cursor: grabbing; }
@@ -105,7 +105,7 @@ img.ls-s-icon { object-fit: cover; display: block; }
 /* ---- subpages ---- */
 .ls-back { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px 0 12px; border-radius: var(--radius-pill);
   background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--shadow-card);
-  backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
   font: var(--text-text-button); color: var(--ink); text-decoration: none; }
 .ls-page-title { font: var(--text-serif-page); color: var(--ink); margin: 8px 0 0; }
 .ls-page-head .ls-copy { margin-top: 8px; }

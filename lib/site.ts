@@ -34,7 +34,8 @@ export const site = {
     href: "https://apps.apple.com/us/app/anicca-chakra-tracker/id6832098125",
   },
 
-  // The footer's Ambience track. Loads only when someone turns it on.
+  // The footer's Ambience track: "Under a Silent Sky", a slow soprano-sax piece made with
+  // Gemini's music tool (3:00, 64 kbps AAC, ~1.5 MB). Loads only when someone turns it on.
   ambienceSrc: "/audio/ambience.m4a",
 
   podcast: {

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "app/live-sky/pages.css"
+        ],
+        "createdAt": "2026-11-27T07:28:31.651Z",
+        "reason": "agent decision: .ls-d-name-text--gradient mirrors Discord's own Display Name Style effects (gradient/glow/prism) with the colours Discord's API returns; rendered only when the profile uses one (components/live-sky/discord-name.tsx)"
+      }
+    ]
+  }
+}

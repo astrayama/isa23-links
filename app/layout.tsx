@@ -9,9 +9,10 @@ import { fontVariables } from "./fonts";
 import { site } from "@/lib/site";
 import { skyInitScript } from "@/lib/sky";
 import { SkyBackdrop, SkyProvider } from "@/components/live-sky/sky";
-import { PresenceProvider } from "@/components/prism/presence";
+import { PresenceProvider } from "@/components/live-sky/presence";
 import { SheetsProvider } from "@/components/sheets";
 import { Dock } from "@/components/live-sky/dock";
+import { RevealObserver } from "@/components/live-sky/reveal";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <SheetsProvider>
               <SkyBackdrop />
               {children}
+              <RevealObserver />
               <Dock />
               <Toaster />
             </SheetsProvider>

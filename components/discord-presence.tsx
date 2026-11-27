@@ -4,7 +4,7 @@
 import { useRef, type CSSProperties, type ReactNode } from "react";
 import { useReducedMotion } from "framer-motion";
 import type { AnimatedAsset } from "@/lib/discord";
-import { activePlatforms, platformText, STATUS, usePresence } from "./prism/presence";
+import { activePlatforms, platformText, STATUS, usePresence } from "./live-sky/presence";
 
 const ACTIVITY_VERB: Record<number, string> = {
   0: "Playing",

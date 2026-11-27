@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- Discord CDN avatar, already sized by the CDN */
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Sparkle } from "./glyph";
-import { activePlatforms, platformText, STATUS, usePresence } from "./presence";
+import { activePlatforms, platformText, STATUS, usePresence } from "@/components/live-sky/presence";
 
 /**
  * Discord presence as an iOS Live Activity. Compact, it's a true-black capsule

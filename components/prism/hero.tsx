@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- 16px pixel-art server-tag badge from Discord's CDN */
 import type { DiscordProfile } from "@/lib/discord";
-import { Avatar } from "./avatar";
+import { Avatar } from "@/components/live-sky/avatar";
 import { Glass, launch } from "./glass";
 
 /** Top of the page: decorated avatar, Large Title name, handle + server tag, serif tagline, bio, meta chips. */

@@ -4,8 +4,8 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { LANYARD_SOCKET, STATUS, lanyardUserUrl, toPresence, type LanyardPresence } from "@/lib/presence";
 
 // ---------------------------------------------------------------------------
-// Live Discord presence via Lanyard's WebSocket, shared by the island, hero
-// and card. Changes arrive the moment Discord reports them; if the socket
+// Live Discord presence via Lanyard's WebSocket, shared by the avatar and the
+// Discord card. Changes arrive the moment Discord reports them; if the socket
 // drops, the REST endpoint is polled until it reconnects.
 // ---------------------------------------------------------------------------
 
@@ -131,14 +131,14 @@ export function usePresence() {
   return useContext(PresenceContext);
 }
 
-/** The status dot on an avatar; renders nothing until presence is known. */
+/** The status dot on an avatar; renders nothing until presence is known. Online gently pings. */
 export function StatusDot() {
   const presence = usePresence();
   if (!presence) return null;
   const s = STATUS[presence.discord_status];
   return (
     <span
-      className={`pg-avatar__status${presence.discord_status === "online" ? " pg-avatar__status--live" : ""}`}
+      className={`ls-status${presence.discord_status === "online" ? " ls-status--live" : ""}`}
       style={{ "--sc": s.color } as React.CSSProperties}
       role="img"
       aria-label={s.label}

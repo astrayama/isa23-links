@@ -177,3 +177,46 @@ body { margin: 0; font-family: var(--font-sans); color: var(--body); -webkit-fon
 .ls-page { width: 100%; max-width: calc(354px + 2 * var(--space-5)); margin: 0 auto; padding: var(--page-top) var(--space-5) var(--page-bottom);
   display: flex; flex-direction: column; gap: var(--space-4); }
 .ls-page--wide { max-width: calc(960px + 2 * var(--space-5)); }
+
+/* The header avatar is the live Discord avatar: a <picture>, not a background image. */
+.ls-avatar { display: block; overflow: hidden; }
+.ls-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ls-tag img { width: 14px; height: 14px; display: block; }
+.ls-share { cursor: pointer; }
+.ls-social, .ls-share, .ls-go, .ls-arrow { text-decoration: none; }
+.ls-go { cursor: pointer; flex: none; }
+.ls-go:disabled, .ls-email .ls-field:disabled { opacity: .6; cursor: default; }
+
+/* Avatar with decoration and status (the Discord card). */
+.ls-av { position: relative; width: var(--size, 112px); height: var(--size, 112px); flex: none; }
+.ls-av__img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 0 0 3px rgba(255,255,255,.75), var(--shadow-card); }
+.ls-av__deco { position: absolute; left: -10%; top: -10%; width: 120%; height: 120%; pointer-events: none; }
+.ls-av__deco img { width: 100%; height: 100%; display: block; }
+.ls-status { position: absolute; right: 4%; bottom: 4%; width: 24%; height: 24%; border-radius: 50%; background: var(--sc); box-shadow: 0 0 0 4px var(--glass-inset); }
+.ls-status--live::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ls-ping 2s cubic-bezier(0,0,.2,1) infinite; }
+
+/* The Daily Oracle: the art and text are one button; the card turns over in 3D. */
+.ls-oracle-btn { width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--radius-control); }
+.ls-oracle-stage { position: relative; display: block; width: 84px; height: 120px; flex: none; perspective: 700px; }
+.ls-oracle-flip { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
+.ls-oracle-flip > .ls-oracle-side { position: absolute; inset: 0; width: auto; height: auto; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.ls-oracle-face { display: grid; place-items: center; border-radius: var(--radius-control); transform: rotateY(180deg);
+  background: var(--brand-pink-soft); color: var(--brand-plum); box-shadow: var(--shadow-art), inset 0 0 0 1px rgba(255,255,255,.6); }
+.ls-oracle-face::after { content: ""; position: absolute; inset: 6px; border-radius: 10px; border: 1px solid var(--brand-plum); opacity: .5; }
+.ls-oracle-glyph { font-size: 32px; line-height: 1; }
+.ls-oracle-text { flex: 1; min-width: 0; display: grid; }
+.ls-oracle-side-text { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; }
+.ls-oracle-drawn { display: block; }
+
+/* Now: inline links in a quest's line, and linked titles. */
+.ls-quests { margin-top: 6px; }
+.ls-hair--now { margin: 2px 0 10px; }
+.ls-asof { margin-top: 10px; }
+.ls-quest-link { display: inline-block; text-decoration: none; }
+.ls-inline-link { color: var(--label); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.ls-arrow { display: grid; place-items: center; }
+@media (hover: hover) { .ls-quest-link:hover { text-decoration: underline; text-underline-offset: 3px; } }
+
+/* Join the journey. */
+.ls-join-error { margin-top: 8px; }
+.ls-join-done { margin-top: 14px; }

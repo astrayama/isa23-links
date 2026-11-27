@@ -22,7 +22,7 @@ export function AnimatedImg({
   );
 }
 
-/** Avatar with the Discord decoration (drawn 20% larger) and the live status dot. */
+/** Avatar with the Discord decoration (drawn 20% larger) and the live status dot (the Discord card's). */
 export function Avatar({
   avatar,
   decoration,
@@ -37,9 +37,9 @@ export function Avatar({
   className?: string;
 }) {
   return (
-    <div className={className ? `pg-avatar ${className}` : "pg-avatar"} style={{ "--size": `${size}px` } as CSSProperties}>
-      <AnimatedImg asset={avatar} alt={alt} className="pg-avatar__img" />
-      {decoration && <AnimatedImg asset={decoration} alt="" wrapperClassName="pg-avatar__deco" />}
+    <div className={className ? `ls-av ${className}` : "ls-av"} style={{ "--size": `${size}px` } as CSSProperties}>
+      <AnimatedImg asset={avatar} alt={alt} className="ls-av__img" />
+      {decoration && <AnimatedImg asset={decoration} alt="" wrapperClassName="ls-av__deco" />}
       <StatusDot />
     </div>
   );

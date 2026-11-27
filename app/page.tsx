@@ -1,11 +1,14 @@
 import { site, sameAs } from "@/lib/site";
 import { lockedLinks, primaryLinks, screenSageApps } from "@/lib/links";
 import { getDiscordProfile } from "@/lib/discord";
-import { ProfileHero } from "@/components/prism/hero";
+import { getNowUpdated } from "@/lib/now-updated";
+import { ProfileHeader } from "@/components/live-sky/profile-header";
+import { OracleCard } from "@/components/live-sky/oracle-card";
+import { NowCard } from "@/components/live-sky/now-card";
+import { JourneyCard } from "@/components/live-sky/journey-card";
 import { AppShelf } from "@/components/prism/apps";
 import { ListGroup, ListRow } from "@/components/prism/list";
 import { PodcastEmbed } from "@/components/podcast-embed";
-import { OracleCard } from "@/components/oracle-card";
 import { DiscordProfileCard } from "@/components/discord-profile-card";
 
 // Re-render at most hourly so the Discord profile stays fresh.
@@ -21,25 +24,19 @@ const jsonLd = {
 };
 
 export default async function Home() {
-  const profile = await getDiscordProfile();
+  const [profile, nowUpdated] = await Promise.all([getDiscordProfile(), getNowUpdated()]);
 
   return (
-    <main className="pg-page">
+    <main className="ls-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <ProfileHero
-        i={0}
-        name={site.name}
-        profile={profile}
-        tagline={site.heroTagline}
-        bio={site.bio}
-        meta={site.meta}
-      />
+      <ProfileHeader profile={profile} />
+      <OracleCard />
+      <NowCard updated={nowUpdated} />
+      <JourneyCard />
 
-      <div className="pg-widgets">
-        <PodcastEmbed i={1} />
-        <OracleCard i={4} />
-      </div>
+      {/* The rest moves to Live Sky with the home page's bottom half. */}
+      <PodcastEmbed i={1} />
 
       <AppShelf
         i={5}

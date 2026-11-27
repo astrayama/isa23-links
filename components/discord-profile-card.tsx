@@ -2,7 +2,7 @@
 import type { CSSProperties } from "react";
 import type { DiscordNameStyle, DiscordProfile } from "@/lib/discord";
 import { cn } from "@/lib/utils";
-import { AnimatedImg, Avatar } from "./prism/avatar";
+import { AnimatedImg, Avatar } from "./live-sky/avatar";
 import { Button, Glass } from "./prism/glass";
 import { NamePlate, PresenceMeta } from "./discord-presence";
 

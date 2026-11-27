@@ -34,3 +34,70 @@ select.ls-field { -webkit-appearance: none; appearance: none; padding-right: 36p
 /* iOS zooms into any field under 16px when it takes focus. */
 @media (hover: none) and (pointer: coarse) { .ls-field { font-size: 16px; } }
 .ls-hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- home, bottom half ---- */
+.ls-app-icon { display: block; object-fit: cover; }
+.ls-app-title { margin-top: 7px; }
+.ls-app-tagline { margin-top: 4px; }
+.ls-pod-art { display: block; object-fit: cover; }
+.ls-pod-row .ls-chip { text-decoration: none; }
+.ls-link-label { text-align: center; }
+
+/* Discord: the real banner at its own shape, the decorated avatar overlapping it. */
+.ls-banner--art { height: auto; aspect-ratio: 600 / 211; overflow: hidden; }
+.ls-banner__art, .ls-banner__art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ls-d-av { margin-top: -38px; --size: 76px; }
+.ls-d-av .ls-av__img { box-shadow: 0 0 0 4px rgba(255,255,255,.85); }
+.ls-d-av .ls-status { box-shadow: 0 0 0 3px #fff; }
+.ls-plate { position: relative; display: flex; align-items: center; gap: 8px; min-height: 40px; margin: 8px -10px 0; padding: 0 10px;
+  border-radius: 14px; overflow: hidden; text-decoration: none; color: var(--ink); }
+.ls-plate > :not(.ls-plate__art) { position: relative; }
+.ls-plate__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right; pointer-events: none; }
+.ls-plate__video { opacity: 0; transition: opacity .3s; }
+.ls-plate:hover .ls-plate__video, .ls-plate:focus-visible .ls-plate__video { opacity: 1; }
+.ls-plate--art .ls-tag { background: rgba(13,8,32,.72); border-color: transparent; color: #fff; }
+.ls-d-name-text { font: 700 18px/1.2 var(--font-sans); color: var(--ink); }
+.ls-d-name-text--gradient { background-clip: text; -webkit-background-clip: text; color: transparent; }
+.ls-font-gummy { font-family: var(--font-gummy); }
+/* Gummy: four colours, each letter squashing and stretching in turn, outlined so pastels read on any glass. */
+.ls-gummy { position: relative; display: inline-flex; font-weight: 700; font-size: 22px; line-height: 28px; letter-spacing: .5px; }
+.ls-gummy span { display: inline-block; transform-origin: 50% 90%; animation: ls-gummy 2.4s linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1) infinite;
+  text-shadow: -2px -2px 0 #1a1030, 0 -2px 0 #1a1030, 2px -2px 0 #1a1030, 2px 0 0 #1a1030, 2px 2px 0 #1a1030, 0 2px 0 #1a1030, -2px 2px 0 #1a1030, -2px 0 0 #1a1030, 0 4px 0 #1a103080; }
+@keyframes ls-gummy { 0%, 62%, 100% { transform: none; } 70% { transform: scale(1.18, .82); } 78% { transform: scale(.9, 1.14) translateY(-3px); } 86% { transform: scale(1.04, .97); } }
+.ls-name-shimmer { background-size: 200% 100%; animation: ls-name-shimmer 2.5s linear infinite; }
+@keyframes ls-name-shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+.ls-d-meta { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.ls-d-status { margin-top: 0; }
+.ls-d-status i { background: var(--sc, var(--status-online)); }
+.ls-d-activity { display: flex; align-items: center; gap: 6px; min-width: 0; font: 400 12.5px/1.3 var(--font-sans); color: var(--muted); }
+.ls-d-activity b { font-weight: 600; color: var(--ink); }
+.ls-d-line { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ls-d-emoji { width: 16px; height: 16px; flex: none; }
+.ls-d-art { width: 16px; height: 16px; border-radius: 4px; flex: none; object-fit: cover; }
+img.ls-s-icon { object-fit: cover; display: block; }
+.ls-s-icon--blank { display: grid; place-items: center; background: var(--brand-ink); color: #fff; }
+
+/* Private */
+.ls-pv-label { margin: 0 0 4px; }
+.ls-pv-note { margin-top: 10px; }
+.ls-ask { border: 0; background: none; padding: 6px 0 6px 8px; cursor: pointer; flex: none; }
+
+/* Footer: Sky with a pill that slides to the active option, and Ambience. */
+.ls-seg > button { position: relative; }
+.ls-seg > button[aria-pressed="true"] { background: transparent; color: var(--strong-fg); }
+.ls-seg__pill { position: absolute; inset: 0; border-radius: var(--radius-pill); background: var(--strong-bg); }
+.ls-seg__text { position: relative; }
+.ls-seg > button { transition: color .25s ease; }
+.ls-amb { cursor: pointer; height: 34px; }
+.ls-bars { display: inline-flex; align-items: flex-end; gap: 2px; width: 16px; height: 14px; }
+.ls-bars i { flex: 1; height: 100%; border-radius: 1px; background: currentColor; transform-origin: bottom; animation: ls-level 1.1s ease-in-out infinite; }
+.ls-bars i:nth-child(2) { animation-delay: -.45s; animation-duration: .9s; }
+.ls-bars i:nth-child(3) { animation-delay: -.2s; animation-duration: 1.3s; }
+.ls-bars i:nth-child(4) { animation-delay: -.7s; animation-duration: 1s; }
+.ls-bars.is-loading i { animation-duration: 2.4s; opacity: .6; }
+@keyframes ls-level { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-gummy span, .ls-name-shimmer, .ls-bars i { animation: none !important; }
+  .ls-bars i:nth-child(odd) { transform: scaleY(.55); }
+}

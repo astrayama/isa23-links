@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BackLink } from "@/components/back-link";
+import { BackLink } from "@/components/live-sky/page-header";
 import { AppGallery } from "@/components/app-gallery";
 
 export const metadata: Metadata = {

@@ -1,9 +1,7 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { BackLink } from "@/components/back-link";
-import { Glass } from "@/components/prism/glass";
-import { Glyph, iconColor } from "@/components/prism/glyph";
-import { ListGroup, ListRow } from "@/components/prism/list";
+import { Icon } from "@/components/live-sky/icons";
+import { BackLink, PageHeader } from "@/components/live-sky/page-header";
+import { stagger } from "@/components/live-sky/stagger";
 
 export const metadata: Metadata = {
   title: "The Architecture of Life — a book",
@@ -32,46 +30,43 @@ const paragraphs = [
 
 export default function UnpublishedBookPage() {
   return (
-    <main className="pg-page pg-page--read">
+    <main className="ls-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <BackLink />
+      <PageHeader label="The book I'm writing" title="The Architecture of Life">
+        {lead}
+      </PageHeader>
 
-      <header className="pg-page-head pg-launch">
-        <span className="pg-app__icon !h-14 !w-14" style={iconColor("peach")} aria-hidden="true">
-          <Glyph name="book" weight={2.2} />
-        </span>
-        <p className="eyebrow mt-2 text-accent">The book I&apos;m writing</p>
-        <h1 className="large-title">The Architecture of Life</h1>
-      </header>
-
-      <Glass variant="thick" i={1} className="pg-prose">
-        <p className="serif-italic">{lead}</p>
+      <article className="ls-card ls-prose ls-reveal" style={stagger(2)}>
         {paragraphs.map((p, i) => (
-          <p key={i} className="body">
-            {p}
-          </p>
+          <p key={i}>{p}</p>
         ))}
-        <p className="body">
-          <span className="font-semibold text-accent">The Architecture of Life</span> is a passionate
-          call to action and an invitation to possibility. It is a book for seekers, builders,
-          dreamers, and doers—anyone willing to imagine a world where dignity, creativity, and
-          compassion are not the exception, but the rule. This is the handbook for those ready to
-          become the architects of a flourishing future. Will you answer the call?
+        <p>
+          <strong>The Architecture of Life</strong> is a passionate call to action and an invitation to
+          possibility. It is a book for seekers, builders, dreamers, and doers—anyone willing to imagine a
+          world where dignity, creativity, and compassion are not the exception, but the rule. This is the
+          handbook for those ready to become the architects of a flourishing future. Will you answer the call?
         </p>
-      </Glass>
+      </article>
 
-      <div className="pg-launch" style={{ "--i": 2 } as CSSProperties}>
-        <ListGroup header="The companion lab">
-          <ListRow
-            title="Reimagining the Architecture of Life"
-            subtitle="life-architecture-labs.lovable.app"
-            glyph="globe"
-            color="peach"
-            href="https://life-architecture-labs.lovable.app"
-            external
-          />
-        </ListGroup>
-      </div>
+      <section className="ls-card ls-reveal" style={stagger(3)} aria-labelledby="lab-title">
+        <h2 className="ls-label ls-pv-label" id="lab-title">
+          The companion lab
+        </h2>
+        <a className="ls-pv ls-pv--link" href="https://life-architecture-labs.lovable.app" target="_blank" rel="noopener noreferrer">
+          <span className="ls-tile" aria-hidden="true">
+            <Icon name="globe" size={18} />
+          </span>
+          <span className="ls-grow">
+            <span className="ls-row-title">Reimagining the Architecture of Life</span>
+            <span className="ls-row-line">life-architecture-labs.lovable.app</span>
+          </span>
+          <span className="ls-arrow" aria-hidden="true">
+            <Icon name="arrow-up-right" size={15} />
+          </span>
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      </section>
     </main>
   );
 }

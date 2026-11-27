@@ -1,5 +1,5 @@
-/* Live Sky beyond the home page's cards: bottom sheets and the forms inside them.
-   Subpage layouts (page header, prose, Software, the photo album) join them later. */
+/* Live Sky beyond the kit's cards: bottom sheets and their forms, the home page's bottom
+   half, and the subpages (back link, page header, prose, 404; Software and the photo album). */
 
 /* ---- sheets ---- */
 .ls-sheet { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
@@ -101,3 +101,32 @@ img.ls-s-icon { object-fit: cover; display: block; }
   .ls-gummy span, .ls-name-shimmer, .ls-bars i { animation: none !important; }
   .ls-bars i:nth-child(odd) { transform: scaleY(.55); }
 }
+
+/* ---- subpages ---- */
+.ls-back { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px 0 12px; border-radius: var(--radius-pill);
+  background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--shadow-card);
+  backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+  font: var(--text-text-button); color: var(--ink); text-decoration: none; }
+.ls-page-title { font: var(--text-serif-page); color: var(--ink); margin: 8px 0 0; }
+.ls-page-head .ls-copy { margin-top: 8px; }
+.ls-prose > * { margin: 0; }
+.ls-prose > * + * { margin-top: 12px; }
+.ls-prose p, .ls-prose li { font: var(--text-text-body); color: var(--body); }
+.ls-prose h2 { font: var(--text-serif-title); color: var(--ink); }
+.ls-prose > * + h2 { margin-top: 22px; }
+.ls-prose ul, .ls-prose ol { padding-left: 18px; }
+.ls-prose ul { list-style: disc; }
+.ls-prose ol { list-style: decimal; }
+.ls-prose li + li { margin-top: 8px; }
+.ls-prose li::marker { color: var(--muted); }
+.ls-prose a { color: var(--label); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.ls-prose strong { font-weight: 600; color: var(--ink); }
+.ls-pv--link { text-decoration: none; color: inherit; border-bottom: 0; }
+.ls-pv--link .ls-row-title, .ls-pv--link .ls-row-line { display: block; }
+@media (hover: hover) { .ls-pv--link:hover .ls-row-title { text-decoration: underline; text-underline-offset: 3px; } }
+
+/* 404: one card in the middle of the sky. */
+.ls-page--center { min-height: 100svh; justify-content: center; }
+.ls-404 { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.ls-404 .ls-page-title, .ls-404 .ls-copy { margin: 0; }
+.ls-404 .ls-btn-strong { margin-top: 8px; }

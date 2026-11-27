@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { BackLink } from "@/components/back-link";
-import { Glass } from "@/components/prism/glass";
-import { Glyph, Sparkle, iconColor } from "@/components/prism/glyph";
+import { BackLink, PageHeader } from "@/components/live-sky/page-header";
+import { stagger } from "@/components/live-sky/stagger";
 
 export const metadata: Metadata = {
   title: "0 = 1 = ∞ — an essay",
@@ -19,21 +18,12 @@ const jsonLd = {
 
 export default function EquationPage() {
   return (
-    <main className="pg-page pg-page--read">
+    <main className="ls-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <BackLink label="Home" />
+      <PageHeader label="An essay" title="0 = 1 = ∞" />
 
-      <header className="pg-page-head pg-launch">
-        <span className="pg-app__icon !h-14 !w-14" style={iconColor("indigo")} aria-hidden="true">
-          <Glyph name="infinity" weight={2.2} />
-        </span>
-        <h1 className="large-title mt-2 flex items-center gap-2">
-          0 = 1 = ∞ <Sparkle twinkle className="text-2xl" />
-        </h1>
-        <p className="serif-italic">an essay</p>
-      </header>
-
-      <Glass as="section" variant="thick" i={1} className="pg-prose body">
+      <article className="ls-card ls-prose ls-reveal" style={stagger(2)}>
         <p>
           The equation &ldquo;0 = 1 = ∞&rdquo; captures a powerful and timeless insight: at the
           deepest level, everything is interconnected, and the boundaries we perceive—between
@@ -42,7 +32,7 @@ export default function EquationPage() {
           physics, Eastern philosophy, and even modern psychology.
         </p>
 
-        <h2 className="title-3">Nothingness, Unity, and Infinity</h2>
+        <h2>Nothingness, Unity, and Infinity</h2>
         <ul>
           <li>
             In Eastern philosophies such as Buddhism and Advaita Vedanta, &ldquo;zero&rdquo; (0) is
@@ -63,7 +53,7 @@ export default function EquationPage() {
           </li>
         </ul>
 
-        <h2 className="title-3">Where Science Meets Spirit</h2>
+        <h2>Where Science Meets Spirit</h2>
         <p>
           Quantum physics has shown that beneath everyday reality, there are no truly separate,
           isolated entities. Instead, everything emerges from (and dissolves into) a unified quantum
@@ -72,7 +62,7 @@ export default function EquationPage() {
           nothingness is not absence, but the wellspring of infinite creative power.
         </p>
 
-        <h2 className="title-3">Psychological and Metaphysical Meaning</h2>
+        <h2>Psychological and Metaphysical Meaning</h2>
         <p>
           Psychologically, this equation reflects the human journey: we often feel separate (one) and
           fear both nothingness (0) and the infinite (∞), but deep growth and fulfillment come from
@@ -82,7 +72,7 @@ export default function EquationPage() {
           inseparable from wholeness.
         </p>
 
-        <h2 className="title-3">A Relatable Synthesis</h2>
+        <h2>A Relatable Synthesis</h2>
         <p>
           So, &ldquo;0 = 1 = ∞&rdquo; is not a formula to crunch, but a profound invitation to
           experience life more fully. It says: You are not just your struggles, not just your story,
@@ -91,7 +81,7 @@ export default function EquationPage() {
           insight has been spoken by spiritual sages, echoed by quantum physicists, and recognized in
           modern psychology as the source of authentic well-being and connection.
         </p>
-      </Glass>
+      </article>
     </main>
   );
 }

@@ -1,5 +1,6 @@
 import type { GlyphName, IconColor } from "@/components/prism/glyph";
 import type { AppIconProps } from "@/components/prism/apps";
+import type { IconName } from "@/components/live-sky/icons";
 import { site } from "./site";
 
 // Prism Glass names platforms in words and gives every link a generic glyph on
@@ -20,16 +21,14 @@ export const primaryLinks: GlyphLink[] = [
   { label: site.equation, href: "/equation", glyph: "infinity", color: "indigo", description: "tap to read the essay" },
 ];
 
-// `icon` is a Live Sky icon name (components/live-sky/icons.tsx).
-export type LockedLink = { key: string; label: string; icon: string; glyph: GlyphName; color: IconColor; hint: string };
+export type LockedLink = { key: string; label: string; icon: IconName; glyph: GlyphName; color: IconColor; hint: string };
 export const lockedLinks: LockedLink[] = [
   { key: "instagram", label: "Personal Instagram", icon: "brand-instagram", glyph: "camera", color: "pink", hint: "my private account" },
   { key: "projects", label: "Projects", icon: "sparkles", glyph: "sparkles", color: "indigo", hint: "hackathons & devpost" },
   { key: "personal-website", label: "Personal Website", icon: "globe", glyph: "globe", color: "sky", hint: "portfolio" },
 ];
 
-// Live Sky: a line or brand icon per link (components/live-sky/icons.tsx).
-export type IconLink = { label: string; href: string; icon: string; external?: boolean };
+export type IconLink = { label: string; href: string; icon: IconName; external?: boolean };
 
 /** The round social buttons under the bio. */
 export const socials: IconLink[] = [

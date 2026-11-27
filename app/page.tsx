@@ -7,7 +7,6 @@ import { ListGroup, ListRow } from "@/components/prism/list";
 import { PodcastEmbed } from "@/components/podcast-embed";
 import { OracleCard } from "@/components/oracle-card";
 import { DiscordProfileCard } from "@/components/discord-profile-card";
-import { PageSettings } from "@/components/page-settings";
 
 // Re-render at most hourly so the Discord profile stays fresh.
 export const revalidate = 3600;
@@ -100,8 +99,6 @@ export default async function Home() {
           sheet={{ name: "journey" }}
         />
       </ListGroup>
-
-      <PageSettings />
 
       <p className="pg-footnote footnote">⟡ made with cosmic energy by isa23 ⟡</p>
     </main>

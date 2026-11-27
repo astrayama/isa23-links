@@ -2,14 +2,12 @@
 
 import type { CSSProperties } from "react";
 import { Toaster as Sonner, type ToasterProps } from "sonner";
-import { useMood } from "@/components/theme-provider";
 
-/** Toasts on thick Prism Glass, following Dawn/Dusk. */
+/** Toasts (restyled in Live Sky with the sheets). */
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { mood } = useMood();
   return (
     <Sonner
-      theme={mood === "dusk" ? "dark" : "light"}
+      theme="system"
       position="top-center"
       offset={60}
       style={

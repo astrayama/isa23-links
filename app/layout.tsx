@@ -1,27 +1,19 @@
 import type { Metadata } from "next";
-import { Figtree, Fraunces, Nunito, Playpen_Sans } from "next/font/google";
-// prism.css first so Tailwind utilities (in globals.css) can adjust glass components.
-import "./prism.css";
+// Live Sky first so Tailwind utilities (in globals.css) can still adjust components.
+import "./live-sky/tokens.css";
+import "./live-sky/components.css";
+import "./live-sky/motion.css";
+import "./live-sky/pages.css";
 import "./globals.css";
+import { fontVariables } from "./fonts";
 import { site } from "@/lib/site";
-import { getDiscordProfile } from "@/lib/discord";
-import { ThemeProvider, themeInitScript } from "@/components/theme-provider";
-import { CosmicBackground } from "@/components/cosmic-background";
+import { skyInitScript } from "@/lib/sky";
+import { SkyBackdrop, SkyProvider } from "@/components/live-sky/sky";
 import { PresenceProvider } from "@/components/prism/presence";
-import { DynamicIsland } from "@/components/prism/dynamic-island";
-import { GlassLight } from "@/components/prism/glass-light";
 import { SheetsProvider } from "@/components/sheets";
 import { SiteDock } from "@/components/site-dock";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/next";
-
-// Prism Glass type: SF Pro / SF Pro Rounded / New York on Apple devices,
-// these Google fonts everywhere else (see the font stacks in globals.css).
-const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
-const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito", display: "swap" });
-const fraunces = Fraunces({ subsets: ["latin"], style: "italic", variable: "--font-fraunces", display: "swap" });
-// Discord display-name font ("Monkey Bars") used by the Discord card.
-const playpen = Playpen_Sans({ subsets: ["latin"], variable: "--font-playpen", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -49,35 +41,23 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.ico" },
 };
 
-export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  // Cached for an hour; the home page reads the same profile.
-  const profile = await getDiscordProfile();
-
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  // data-theme="midday" is the fallback; the inline script paints the visitor's real sky
+  // (and adds the `js` class) before first paint. See lib/sky.ts.
   return (
-    <html
-      lang="en"
-      className={`${figtree.variable} ${nunito.variable} ${fraunces.variable} ${playpen.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" data-theme="midday" className={fontVariables} suppressHydrationWarning>
       <body suppressHydrationWarning>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <ThemeProvider>
+        <script dangerouslySetInnerHTML={{ __html: skyInitScript() }} />
+        <SkyProvider>
           <PresenceProvider userId={site.discord.userId}>
             <SheetsProvider>
-              <CosmicBackground />
-              <DynamicIsland
-                name={site.name}
-                avatar={profile.avatar.still}
-                messageHref={site.discord.profile}
-                joinHref={site.discord.invite}
-              />
+              <SkyBackdrop />
               {children}
               <SiteDock />
               <Toaster />
-              <GlassLight />
             </SheetsProvider>
           </PresenceProvider>
-        </ThemeProvider>
+        </SkyProvider>
         <Analytics />
       </body>
     </html>

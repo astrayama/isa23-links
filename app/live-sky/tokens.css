@@ -1,0 +1,288 @@
+/* isa23 Live Sky tokens, from the design system's tokens.css (docs/live-sky/).
+   Fonts come from next/font (app/fonts.ts) instead of @font-face. */
+:root, [data-theme="midday"] {
+  --brand-plum: #3f2771; /* Deep plum from the reference palette. The strong button fill on light glass and the plum accents in artwork. Never body text on dark glass. */
+  --brand-pink: #ed96b3; /* The one loud colour. Fill for the primary action (Book) and the Tarot dock button only. Text on it is `on-pink`, never white. */
+  --brand-pink-soft: #ffdce9; /* Pale pink for tints in artwork and the oracle card face. Not a text colour. */
+  --brand-lavender: #dfe1f0; /* Lavender wash from the reference palette. Artwork and cover blocks only. */
+  --brand-ink: #0e0642; /* Midnight ink. The fixed dark of the brand, used for the Discord badge chip and cover blocks. */
+  --on-pink: #2a1258; /* Text and icons on `brand-pink`. 7.25:1. */
+  --status-online: #23a55a; /* Discord's online dot. A status mark, always beside the word Online. */
+  --status-idle: #f0b232; /* Discord idle (site addition). */
+  --status-dnd: #f23f43; /* Discord do not disturb (site addition). */
+  --status-offline: #80848e; /* Discord offline (site addition). */
+  --glass: rgba(255,255,255,0.58); /* Frosted card fill over the sky, always with `blur-glass` backdrop blur. Light at sunrise and midday, plum-dark at sunset and night (sunset runs darker because its sky is brighter). */
+  --glass-line: rgba(255,255,255,0.78); /* 1px edge on every glass card and on the dock. */
+  --glass-inset: rgba(255,255,255,0.66); /* Wells inside a card: the email field, the Discord server row, private-link tiles. */
+  --hairline: rgba(63,39,113,0.12); /* Dividers between rows inside a card, and the border of `glass-inset` wells. */
+  --chip: rgba(255,255,255,0.72); /* Fill for chips, social circles, quiet dock buttons and the server tag. */
+  --chip-line: rgba(255,255,255,0.90); /* Edge of chips and social circles. */
+  --fade: rgba(236,228,244,0.72); /* The blurred strip under the phone status bar, so scrolled content never fights the clock. */
+  --ground: #efe9f6; /* Solid ground for documentation surfaces (the cover, specimen pages) where the sky image is not shown. Never on the live page. */
+  --ink: #0e0642; /* Names, card titles, row titles, link labels and icons on `glass`, `glass-inset` and `chip`. Measured 8.01:1 or better in every sky (lowest sunset). */
+  --body: #352b60; /* Bio and paragraph copy on `glass`. Measured 6.64:1 or better in every sky (lowest sunset). */
+  --muted: #534a7a; /* One-line updates under quest titles, sublines, the oracle hint, prices. Measured 5.04:1 or better in every sky (lowest sunrise). */
+  --label: #3f2771; /* Small uppercase labels (DAILY ORACLE, PRIVATE), View all and Ask links. Measured 5.88:1 or better in every sky (lowest sunset). */
+  --asof: #57535f; /* The neutral grey of the Now card's As of date, the smallest text on the page. Measured 4.72:1 or better in every sky (lowest sunrise). */
+  --strong-bg: #3f2771; /* Fill of the strong button (Get Anicca on iPhone), the play button and Join. Second loudest thing on the page, after pink. */
+  --strong-fg: #ffffff; /* Text and icons on `strong-bg`: 12.07:1 on light skies, 15.03:1 on dark. */
+  --sky-top: rgba(150,186,255,0.40); /* Tint at the top of the screen, laid over the cloud image. */
+  --sky-mid: rgba(214,226,255,0.16); /* Tint around 40% down the screen. */
+  --sky-low: rgba(235,241,255,0.13); /* Tint around 75% down the screen. Where sunrise and sunset get their warmth. */
+  --sky-bottom: rgba(255,255,255,0.10); /* Tint at the bottom edge, the horizon. */
+  --orb-core: #ffffff; /* Centre of the sun (or the moon at night). */
+  --orb-edge: #fffbe6; /* Rim of the sun or moon. */
+  --orb-glow: rgba(255,255,245,0.80); /* Tight glow around the orb. */
+  --orb-halo: rgba(255,255,255,0.45); /* Wide halo around the orb; what shows through the glass when cards cover it. */
+  --shadow-card: 0 12px 34px rgba(63,39,113,0.13); /* Every glass card. */
+  --shadow-dock: 0 14px 40px rgba(14,6,66,0.25); /* The floating dock. */
+  --shadow-pink: 0 6px 18px rgba(237,150,179,0.35); /* Under pink buttons only. */
+  --shadow-art: 0 10px 24px rgba(63,39,113,0.35); /* Under the oracle card art, app icon and podcast cover. */
+  --orb-left: 54px; /* Orb position in the fixed sky layer (site addition). */
+  --orb-top: 92px;
+  --orb-size: 60px;
+}
+[data-theme="sunrise"] {
+  --glass: rgba(255,255,255,0.58);
+  --glass-line: rgba(255,255,255,0.78);
+  --glass-inset: rgba(255,255,255,0.66);
+  --hairline: rgba(63,39,113,0.12);
+  --chip: rgba(255,255,255,0.72);
+  --chip-line: rgba(255,255,255,0.90);
+  --fade: rgba(236,228,244,0.72);
+  --ground: #f6e8ee;
+  --ink: #0e0642;
+  --body: #352b60;
+  --muted: #534a7a;
+  --label: #3f2771;
+  --asof: #57535f;
+  --strong-bg: #3f2771;
+  --strong-fg: #ffffff;
+  --sky-top: rgba(86,92,170,0.42);
+  --sky-mid: rgba(176,150,206,0.20);
+  --sky-low: rgba(255,196,150,0.34);
+  --sky-bottom: rgba(255,176,128,0.52);
+  --orb-core: #fff6e2;
+  --orb-edge: #ffe2bd;
+  --orb-glow: rgba(255,214,170,0.70);
+  --orb-halo: rgba(255,190,150,0.45);
+  --shadow-card: 0 12px 34px rgba(63,39,113,0.13);
+  --orb-left: -30px;
+  --orb-top: calc(100% - 396px);
+  --orb-size: 96px;
+}
+[data-theme="sunset"] {
+  --glass: rgba(26,13,62,0.64);
+  --glass-line: rgba(255,255,255,0.16);
+  --glass-inset: rgba(255,255,255,0.08);
+  --hairline: rgba(255,255,255,0.12);
+  --chip: rgba(255,255,255,0.12);
+  --chip-line: rgba(255,255,255,0.18);
+  --fade: rgba(30,16,72,0.70);
+  --ground: #2a1650;
+  --ink: #fbf8fc;
+  --body: rgba(251,248,252,0.88);
+  --muted: rgba(251,248,252,0.78);
+  --label: #ffc9dc;
+  --asof: #d3d0da;
+  --strong-bg: #fbf8fc;
+  --strong-fg: #2a1258;
+  --sky-top: rgba(44,22,98,0.80);
+  --sky-mid: rgba(98,44,124,0.60);
+  --sky-low: rgba(196,84,126,0.44);
+  --sky-bottom: rgba(255,140,94,0.58);
+  --orb-core: #ffd9b0;
+  --orb-edge: #ff9f73;
+  --orb-glow: rgba(255,160,110,0.65);
+  --orb-halo: rgba(255,120,90,0.40);
+  --shadow-card: 0 12px 34px rgba(0,0,0,0.28);
+  --orb-left: calc(100% - 70px);
+  --orb-top: calc(100% - 168px);
+  --orb-size: 64px;
+}
+[data-theme="night"] {
+  --glass: rgba(26,13,62,0.56);
+  --glass-line: rgba(255,255,255,0.16);
+  --glass-inset: rgba(255,255,255,0.08);
+  --hairline: rgba(255,255,255,0.12);
+  --chip: rgba(255,255,255,0.12);
+  --chip-line: rgba(255,255,255,0.18);
+  --fade: rgba(30,16,72,0.70);
+  --ground: #140c36;
+  --ink: #fbf8fc;
+  --body: rgba(251,248,252,0.88);
+  --muted: rgba(251,248,252,0.78);
+  --label: #ffc9dc;
+  --asof: #d3d0da;
+  --strong-bg: #fbf8fc;
+  --strong-fg: #2a1258;
+  --sky-top: rgba(9,6,38,0.84);
+  --sky-mid: rgba(30,18,80,0.70);
+  --sky-low: rgba(43,25,92,0.64);
+  --sky-bottom: rgba(56,32,104,0.58);
+  --orb-core: #fffdf0;
+  --orb-edge: #e9dfbf;
+  --orb-glow: rgba(255,246,214,0.35);
+  --orb-halo: rgba(220,210,255,0.18);
+  --shadow-card: 0 12px 34px rgba(0,0,0,0.28);
+  --orb-left: calc(100% - 92px);
+  --orb-top: 96px;
+  --orb-size: 46px;
+}
+:root {
+  --space-1: 4px; /* Icon-to-label gaps inside chips and links. */
+  --space-2: 8px; /* Gaps between chips and between the email field and its button. */
+  --space-3: 12px; /* Gaps between social circles and dock buttons; row inner gaps. */
+  --space-4: 14px; /* The gap between stacked cards, and between a card's sections. */
+  --space-5: 18px; /* Card padding and the page's side gutter. */
+  --space-6: 26px; /* The dock's distance from the bottom of the screen. */
+  --page-top: 64px; /* Top padding of the page, clearing the status bar and the share button. */
+  --page-bottom: 150px; /* Bottom padding so the last card scrolls clear of the dock. */
+  --radius-tile: 11px; /* Small icon tiles in private rows. */
+  --radius-control: 14px; /* Email field, its arrow button, the share button, the oracle card art. */
+  --radius-icon: 17px; /* App icon, dock buttons. */
+  --radius-link: 20px; /* Full-width link rows. */
+  --radius-card: 26px; /* Every glass card and the dock. */
+  --radius-pill: 999px; /* Chips, pink buttons, social circles. */
+  --blur-glass: 22px; /* Backdrop blur on cards (with saturate 150%). */
+  --blur-dock: 26px; /* Backdrop blur on the dock (with saturate 160%). */
+  --blur-fade: 12px; /* Backdrop blur on the status-bar fade. */
+  --font-display: var(--font-quiapo), Impact, sans-serif;
+  --font-serif: var(--font-glass-antiqua), Georgia, serif;
+  --font-sans: var(--font-sora), "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  /* The Discord display-name font ("Monkey Bars"). */
+  --font-gummy: var(--font-playpen), var(--font-sans);
+  --text-display-name: 400 56px/1 var(--font-display); /* The name in the header. Quiapo Free v1 sets capitals only. */
+  --text-display-headline: 400 33px/1 var(--font-display); /* One headline per page: the Daily Oracle prompt. */
+  --text-serif-tagline: 400 19.5px/1.3 var(--font-serif); /* The tagline under the name. */
+  --text-serif-title: 400 22px/1.15 var(--font-serif); /* Card titles: Now, Join the journey, Anicca, Seeker's Soliloquy. */
+  --text-serif-page: 400 32px/1.15 var(--font-serif); /* Subpage titles (site addition). */
+  --text-serif-prompt: 400 17.5px/1.2 var(--font-serif); /* A question that leads into an action. */
+  --text-text-bio: 400 14px/1.5 var(--font-sans); /* The bio line. */
+  --text-text-body: 400 13.25px/1.5 var(--font-sans); /* Paragraphs inside cards. */
+  --text-text-row-title: 600 13.5px/1.3 var(--font-sans); /* Quest titles and list-row titles. */
+  --text-text-row-line: 400 11.5px/1.4 var(--font-sans); /* The one-line update under a row title. */
+  --text-text-link: 500 14.5px/1 var(--font-sans); /* Labels on full-width link rows. */
+  --text-text-button: 600 13.5px/1 var(--font-sans); /* Button labels. */
+  --text-text-label: 600 10.5px/1 var(--font-sans); /* Small uppercase card labels. */
+  --text-text-caption: 400 10.5px/1 var(--font-sans); /* The As of date. Smaller than the row lines, in `asof` grey. */
+}
+.display-name {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+}
+.display-headline {
+  font-family: var(--font-display);
+  font-size: 33px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+.serif-tagline {
+  font-family: var(--font-serif);
+  font-size: 19.5px;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.serif-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.serif-prompt {
+  font-family: var(--font-serif);
+  font-size: 17.5px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.text-bio {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.text-body {
+  font-family: var(--font-sans);
+  font-size: 13.25px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.text-row-title {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.text-row-line {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.text-link {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.text-button {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.text-label {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+.text-caption {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Registered so html.sky-fade can cross-fade them when the phase changes (motion.css). */
+@property --glass { syntax: "<color>"; inherits: true; initial-value: rgba(255,255,255,0.58); }
+@property --glass-line { syntax: "<color>"; inherits: true; initial-value: rgba(255,255,255,0.78); }
+@property --glass-inset { syntax: "<color>"; inherits: true; initial-value: rgba(255,255,255,0.66); }
+@property --hairline { syntax: "<color>"; inherits: true; initial-value: rgba(63,39,113,0.12); }
+@property --chip { syntax: "<color>"; inherits: true; initial-value: rgba(255,255,255,0.72); }
+@property --chip-line { syntax: "<color>"; inherits: true; initial-value: rgba(255,255,255,0.90); }
+@property --fade { syntax: "<color>"; inherits: true; initial-value: rgba(236,228,244,0.72); }
+@property --ground { syntax: "<color>"; inherits: true; initial-value: #efe9f6; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #0e0642; }
+@property --body { syntax: "<color>"; inherits: true; initial-value: #352b60; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #534a7a; }
+@property --label { syntax: "<color>"; inherits: true; initial-value: #3f2771; }
+@property --asof { syntax: "<color>"; inherits: true; initial-value: #57535f; }
+@property --strong-bg { syntax: "<color>"; inherits: true; initial-value: #3f2771; }
+@property --strong-fg { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --sky-top { syntax: "<color>"; inherits: true; initial-value: rgba(150,186,255,0.40); }
+@property --sky-mid { syntax: "<color>"; inherits: true; initial-value: rgba(214,226,255,0.16); }
+@property --sky-low { syntax: "<color>"; inherits: true; initial-value: rgba(235,241,255,0.13); }
+@property --sky-bottom { syntax: "<color>"; inherits: true; initial-value: rgba(255,255,255,0.10); }
+@property --orb-core { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --orb-edge { syntax: "<color>"; inherits: true; initial-value: #fffbe6; }
+@property --orb-glow { syntax: "<color>"; inherits: true; initial-value: rgba(255,255,245,0.80); }
+@property --orb-halo { syntax: "<color>"; inherits: true; initial-value: rgba(255,255,255,0.45); }
+@property --orb-left { syntax: "<length-percentage>"; inherits: true; initial-value: 54px; }
+@property --orb-top { syntax: "<length-percentage>"; inherits: true; initial-value: 92px; }
+@property --orb-size { syntax: "<length>"; inherits: true; initial-value: 60px; }

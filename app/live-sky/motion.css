@@ -1,0 +1,60 @@
+/* Live Sky motion: the living sky. Interaction motion (reveals, presses, sheets) is added
+   with the components that use it. Nothing here runs under prefers-reduced-motion, and
+   SkyProvider never adds html.sky-fade there. */
+
+/* Phase changes cross-fade every themed colour, the orb's place and size, the sky filter
+   and the stars. sky-fade is added one frame after load, so the first paint never fades. */
+html.sky-fade {
+  transition:
+    --glass 2s ease-in-out,
+    --glass-line 2s ease-in-out,
+    --glass-inset 2s ease-in-out,
+    --hairline 2s ease-in-out,
+    --chip 2s ease-in-out,
+    --chip-line 2s ease-in-out,
+    --fade 2s ease-in-out,
+    --ground 2s ease-in-out,
+    --ink 2s ease-in-out,
+    --body 2s ease-in-out,
+    --muted 2s ease-in-out,
+    --label 2s ease-in-out,
+    --asof 2s ease-in-out,
+    --strong-bg 2s ease-in-out,
+    --strong-fg 2s ease-in-out,
+    --sky-top 2s ease-in-out,
+    --sky-mid 2s ease-in-out,
+    --sky-low 2s ease-in-out,
+    --sky-bottom 2s ease-in-out,
+    --orb-core 2s ease-in-out,
+    --orb-edge 2s ease-in-out,
+    --orb-glow 2s ease-in-out,
+    --orb-halo 2s ease-in-out,
+    --orb-left 2s ease-in-out,
+    --orb-top 2s ease-in-out,
+    --orb-size 2s ease-in-out;
+}
+html.sky-fade .ls-sky { transition: filter 2s ease-in-out; }
+html.sky-fade .ls-stars { transition: opacity 2s ease-in-out; }
+
+/* The sun or moon's glow breathes, slowly. */
+@keyframes ls-breathe {
+  0%, 100% { transform: scale(1); opacity: .85; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+.ls-orb-glow { animation: ls-breathe 8s ease-in-out infinite; }
+
+/* Three star layers, each on its own twinkle, only while it's night. */
+@keyframes ls-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+[data-theme="night"] .ls-stars--a::before { animation: ls-twinkle 4s ease-in-out infinite; }
+[data-theme="night"] .ls-stars--b::before { animation: ls-twinkle 5.5s ease-in-out -1.3s infinite; }
+[data-theme="night"] .ls-stars--c::before { animation: ls-twinkle 7s ease-in-out -3.1s infinite; }
+
+/* The shooting star (.ls-shooting) is animated from SkyBackdrop with the Web Animations API. */
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-orb-glow, .ls-stars::before { animation: none !important; }
+  .ls-shooting { display: none; }
+}

@@ -2,11 +2,13 @@
 
 import { site } from "@/lib/site";
 import { useSheets } from "@/components/sheets";
+import { useSiteAmbience } from "./ambience";
 import { Icon } from "./icons";
 
-/** The floating dock on every page: book a reading (the one pink button), Discord, contact, shop. */
+/** The floating dock on every page: book a reading (the one pink button), Discord, contact, shop, and Ambience on or off. */
 export function Dock() {
   const { open } = useSheets();
+  const ambience = useSiteAmbience();
   return (
     <nav aria-label="Quick links" className="ls-dock ls-dock--fixed">
       <a
@@ -26,6 +28,16 @@ export function Dock() {
       </button>
       <button type="button" className="ls-press" aria-label="Shop" onClick={() => open({ name: "shop" })}>
         <Icon name="shopping-bag" size={21} />
+      </button>
+      <button
+        type="button"
+        className="ls-press ls-dock__ambience"
+        aria-label="Ambience"
+        aria-pressed={ambience.on}
+        aria-busy={ambience.loading || undefined}
+        onClick={ambience.toggle}
+      >
+        <Icon name="music" size={20} />
       </button>
     </nav>
   );

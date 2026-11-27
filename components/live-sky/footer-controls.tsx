@@ -3,8 +3,7 @@
 import { motion } from "framer-motion";
 import { useReducedMotion } from "./use-reduced-motion";
 import type { SkyChoice } from "@/lib/sky";
-import { site } from "@/lib/site";
-import { useAmbience } from "./ambience";
+import { useSiteAmbience } from "./ambience";
 import { Icon } from "./icons";
 import { useSky } from "./sky";
 import { stagger } from "./stagger";
@@ -18,7 +17,7 @@ const SKY_OPTIONS: { value: SkyChoice; label: string }[] = [
 /** The page's two settings, Sky (Auto follows the clock, Dawn is midday, Dusk is night) and Ambience, and the sign-off. */
 export function FooterControls({ i = 16 }: { i?: number }) {
   const { choice, setChoice } = useSky();
-  const ambience = useAmbience(site.ambienceSrc);
+  const ambience = useSiteAmbience();
   const reduce = useReducedMotion();
 
   return (

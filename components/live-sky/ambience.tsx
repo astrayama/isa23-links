@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { crossfadeFor, fadeCurves, segmentsUntil } from "@/lib/ambience-loop";
 
 const LEVEL = 0.5; // master volume while playing
@@ -160,4 +160,19 @@ export function useAmbience(src: string): { on: boolean; loading: boolean; toggl
   );
 
   return { on, loading, toggle };
+}
+
+type Ambience = ReturnType<typeof useAmbience>;
+const AmbienceContext = createContext<Ambience | null>(null);
+
+/** One player for the whole site, in the root layout, so the music keeps going from page to page. */
+export function AmbienceProvider({ src, children }: { src: string; children: ReactNode }) {
+  const ambience = useAmbience(src);
+  return <AmbienceContext.Provider value={ambience}>{children}</AmbienceContext.Provider>;
+}
+
+export function useSiteAmbience(): Ambience {
+  const ambience = useContext(AmbienceContext);
+  if (!ambience) throw new Error("useSiteAmbience must be used within AmbienceProvider");
+  return ambience;
 }

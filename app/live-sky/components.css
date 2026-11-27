@@ -166,6 +166,8 @@ body { margin: 0; font-family: var(--font-sans); color: var(--body); -webkit-fon
 .ls-dock { display: inline-flex; gap: 10px; padding: 9px; border-radius: var(--radius-card); background: var(--glass); border: 1px solid var(--glass-line);
   backdrop-filter: blur(var(--blur-dock)) saturate(160%); box-shadow: var(--shadow-dock); }
 .ls-dock :is(a, button) { width: 50px; height: 50px; border-radius: var(--radius-icon); display: grid; place-items: center; color: var(--ink); background: var(--chip); border: 1px solid var(--chip-line); }
+.ls-dock .ls-dock__ambience[aria-pressed="true"] { background: var(--strong-bg); color: var(--strong-fg); border-color: transparent; }
+.ls-dock .ls-dock__ambience[aria-busy="true"] { opacity: .6; }
 .ls-dock .ls-primary { background: var(--brand-pink); color: var(--on-pink); border-color: transparent; }
 .ls-dock--fixed { position: fixed; left: 50%; bottom: calc(var(--space-6) + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 40; }
 

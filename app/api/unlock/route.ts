@@ -4,6 +4,7 @@ import {
   resetAttempts,
   timingSafeEqual,
   getClientIp,
+  parseUnlockBody,
 } from "@/lib/rate-limit";
 
 // Server-side passcode → URL map. URLs default to the real targets but can be
@@ -18,17 +19,18 @@ function protectedLinks(): Record<string, string> {
 }
 
 export async function POST(req: Request) {
-  let body: { passcode?: string; key?: string };
+  let raw: unknown;
   try {
-    body = await req.json();
+    raw = await req.json();
   } catch {
     return Response.json({ error: "Invalid request" }, { status: 400 });
   }
 
-  const { passcode, key } = body;
-  if (!passcode || !key) {
+  const body = parseUnlockBody(raw);
+  if (!body) {
     return Response.json({ error: "Missing required fields" }, { status: 400 });
   }
+  const { passcode, key } = body;
 
   const ip = getClientIp(req);
   const lock = checkLock(ip);

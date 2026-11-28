@@ -1,5 +1,5 @@
 import type { IconName } from "@/components/live-sky/icons";
-import { site } from "./site";
+import { site, storeLink } from "./site";
 
 /** The private links: each one asks for access instead of opening. */
 export type LockedLink = { key: string; label: string; icon: IconName; hint: string };
@@ -22,7 +22,7 @@ export const socials: IconLink[] = [
 /** The full-width link buttons, in order. */
 export const linkRows: IconLink[] = [
   { label: "Screen Sage website", href: site.screenSage.website, icon: "globe", external: true },
-  { label: "Screen Sage shop", href: site.screenSage.store, icon: "shopping-bag", external: true },
+  { label: "Screen Sage shop", href: storeLink("link-row"), icon: "shopping-bag", external: true },
   { label: "Software", href: "/software", icon: "sparkles" },
   { label: "Photography album", href: "/photo-album", icon: "image" },
   { label: site.equation, href: "/equation", icon: "infinity" },

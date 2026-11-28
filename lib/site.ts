@@ -68,3 +68,16 @@ export const sameAs = [
   site.podcast.spotify,
   site.podcast.apple,
 ];
+
+/**
+ * A store link tagged for analytics, so Shopify can tell which spot on the
+ * link hub sent the visit (links open with rel="noreferrer", which hides the
+ * referrer). `spot` names where the link sits: dock, link-row, now-card.
+ */
+export function storeLink(spot: string, href: string = site.screenSage.store): string {
+  const url = new URL(href);
+  url.searchParams.set("utm_source", "linkhub");
+  url.searchParams.set("utm_medium", "referral");
+  url.searchParams.set("utm_content", spot);
+  return url.toString();
+}

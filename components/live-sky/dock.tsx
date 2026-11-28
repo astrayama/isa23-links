@@ -1,6 +1,6 @@
 "use client";
 
-import { site } from "@/lib/site";
+import { site, storeLink } from "@/lib/site";
 import { useSheets } from "@/components/sheets";
 import { useSiteAmbience } from "./ambience";
 import { Icon } from "./icons";
@@ -26,7 +26,7 @@ export function Dock() {
       <button type="button" className="ls-press" aria-label="Contact" onClick={() => open({ name: "contact" })}>
         <Icon name="mail" size={21} />
       </button>
-      <a className="ls-press" href={site.screenSage.store} target="_blank" rel="noopener noreferrer" aria-label="Screen Sage shop">
+      <a className="ls-press" href={storeLink("dock")} target="_blank" rel="noopener noreferrer" aria-label="Screen Sage shop">
         <Icon name="shopping-bag" size={21} />
       </a>
       <button

@@ -20,7 +20,7 @@ export const now: { quests: NowQuest[]; items: NowItem[] } = {
   items: [
     { label: "Watching", value: "The Remarried Empress | Talkville | Doomsday trailers" },
     { label: "Seeking", value: "kindred spirits + collaborators" },
-    { label: "Building", value: "Pantheon | [Shopify storefront](https://store.screenseiji.com)" },
+    { label: "Building", value: "Pantheon | [Shopify storefront](https://store.screenseiji.com/?utm_source=linkhub&utm_medium=referral&utm_content=now-card)" },
   ],
 };
 

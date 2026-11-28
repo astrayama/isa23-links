@@ -1,11 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
-import { useRouter } from "next/navigation";
 import { site } from "@/lib/site";
-import { focusJoin, requestJoinFocus } from "@/lib/join-signup";
 import { Sheet } from "./live-sky/sheet";
-import { Icon } from "./live-sky/icons";
 import { ContactForm } from "./contact-form";
 import { AccessActions } from "./access-actions";
 
@@ -13,7 +10,6 @@ import { AccessActions } from "./access-actions";
 export type SheetRequest =
   | { name: "podcast" }
   | { name: "contact"; purpose?: string; message?: string }
-  | { name: "shop" }
   | { name: "access"; link: { key: string; label: string } };
 
 type SheetsCtx = { open: (req: SheetRequest) => void; close: () => void };
@@ -45,20 +41,6 @@ export function SheetsProvider({ children }: { children: ReactNode }) {
   const ctx = useMemo(() => ({ open, close }), [open, close]);
   const onOpenChange = (isOpen: boolean) => !isOpen && close();
 
-  // Shop's "Get notified": close the sheet, then once it has slid away bring the
-  // home page's signup into view and put the cursor in it. Every other page goes home
-  // for it, and the signup takes focus when it arrives (lib/join-signup.ts).
-  const router = useRouter();
-  const getNotified = () => {
-    close();
-    if (!document.getElementById("join")) {
-      requestJoinFocus();
-      router.push("/#join");
-      return;
-    }
-    window.setTimeout(focusJoin, 400);
-  };
-
   return (
     <SheetsContext.Provider value={ctx}>
       {children}
@@ -87,23 +69,6 @@ export function SheetsProvider({ children }: { children: ReactNode }) {
         text="say hello, collaborate, or ask for access"
       >
         <ContactForm purpose={purpose} message={message} onSent={close} />
-      </Sheet>
-
-      <Sheet
-        open={current === "shop"}
-        onOpenChange={onOpenChange}
-        title="Coming soon on Shopify"
-        text="The Screen Sage shop is moving to Shopify. Join the journey to hear when it opens."
-      >
-        <div className="ls-sheet__actions">
-          <button type="button" className="ls-btn-strong ls-press" onClick={getNotified}>
-            <Icon name="mail" size={17} />
-            Get notified
-          </button>
-          <button type="button" className="ls-chip ls-press" onClick={close}>
-            Not now
-          </button>
-        </div>
       </Sheet>
 
       <Sheet

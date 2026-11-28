@@ -17,6 +17,8 @@ export const site = {
     instagram: "https://www.instagram.com/screenseiji/",
     website: "https://www.screenseiji.com",
     kofi: "https://ko-fi.com/screenseiji",
+    // The Screen Sage shop, on Shopify: the dock's Shop button and the shop link row.
+    store: "https://store.screenseiji.com",
   },
 
   // Readings are booked on Screen Sage; the Daily Oracle card and the dock lead here.

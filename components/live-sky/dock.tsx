@@ -5,7 +5,7 @@ import { useSheets } from "@/components/sheets";
 import { useSiteAmbience } from "./ambience";
 import { Icon } from "./icons";
 
-/** The floating dock on every page: book a reading (the one pink button), Discord, contact, shop, and Ambience on or off. */
+/** The floating dock on every page: book a reading (the one pink button), Discord, contact, the Shopify shop, and Ambience on or off. */
 export function Dock() {
   const { open } = useSheets();
   const ambience = useSiteAmbience();
@@ -26,9 +26,9 @@ export function Dock() {
       <button type="button" className="ls-press" aria-label="Contact" onClick={() => open({ name: "contact" })}>
         <Icon name="mail" size={21} />
       </button>
-      <button type="button" className="ls-press" aria-label="Shop" onClick={() => open({ name: "shop" })}>
+      <a className="ls-press" href={site.screenSage.store} target="_blank" rel="noopener noreferrer" aria-label="Screen Sage shop">
         <Icon name="shopping-bag" size={21} />
-      </button>
+      </a>
       <button
         type="button"
         className="ls-press ls-dock__ambience"

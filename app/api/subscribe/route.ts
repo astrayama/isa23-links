@@ -1,5 +1,9 @@
 import { z } from "zod";
 import { getResend, CONTACT_TO, CONTACT_FROM } from "@/lib/email";
+import { createThrottle, getClientIp } from "@/lib/rate-limit";
+
+// One signup per visitor per 30s, so a script can't flood the list (or Isa's inbox).
+const throttle = createThrottle(30_000);
 
 const schema = z.object({
   email: z.string().trim().email().max(255),
@@ -20,6 +24,9 @@ export async function POST(req: Request) {
   }
   const { email, company } = parsed.data;
   if (company && company.trim() !== "") return Response.json({ ok: true }); // honeypot
+  if (!throttle.allow(getClientIp(req))) {
+    return Response.json({ error: "Please wait a moment before trying again." }, { status: 429 });
+  }
 
   const resend = getResend();
   const audienceId = process.env.RESEND_AUDIENCE_ID;

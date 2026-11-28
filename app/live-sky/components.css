@@ -1,0 +1,228 @@
+/* isa23 Live Sky components, ported from the design system's components/bundle.css
+   (docs/live-sky/). Changes for the live site:
+   - the sky layers are fixed to the viewport instead of sitting in a .ls-stage;
+   - the orb takes its place and size from --orb-left/--orb-top/--orb-size (tokens.css),
+     and its glow lives on a separate .ls-orb-glow so it can breathe (motion.css);
+   - three scattered star layers instead of one, faded by phase;
+   - additions: .ls-press, .ls-chip--strong, .ls-page, .ls-page--wide, buttons in the dock
+     and the Sky control, a site-wide focus ring. */
+html { background: var(--ground); }
+body { margin: 0; font-family: var(--font-sans); color: var(--body); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+* { box-sizing: border-box; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---- sky: the cloud image, a tint, the orb, stars (all fixed, behind the page) ---- */
+.ls-sky, .ls-tint, .ls-orbs, .ls-stars { position: fixed; inset: 0; pointer-events: none; }
+.ls-sky { z-index: -4; background: url(/img/cosmic-background.jpg) center 30% / cover no-repeat; filter: saturate(.92) brightness(1.07) hue-rotate(-6deg); }
+.ls-tint { z-index: -3; background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 42%, var(--sky-low) 76%, var(--sky-bottom) 100%); }
+.ls-orbs { z-index: -2; will-change: transform; }
+.ls-orb, .ls-orb-glow { position: absolute; border-radius: 50%; left: var(--orb-left); top: var(--orb-top); width: var(--orb-size); height: var(--orb-size); }
+.ls-orb { background: radial-gradient(circle, var(--orb-core) 0 50%, var(--orb-edge) 100%); }
+.ls-orb-glow { box-shadow: 0 0 36px 14px var(--orb-glow), 0 0 160px 70px var(--orb-halo); }
+.ls-stars { z-index: -2; opacity: 0; }
+.ls-stars::before { content: ""; position: absolute; inset: 0; }
+/* Scattered fields in large tiles of different sizes, so the stars never line up
+   (lib/star-field.ts draws them; `npm run stars` after changing it). */
+.ls-stars--a::before { background: url(/img/stars-a.svg) 0 0 / 640px 640px; }
+.ls-stars--b::before { background: url(/img/stars-b.svg) 173px 291px / 512px 512px; }
+.ls-stars--c::before { background: url(/img/stars-c.svg) 409px 127px / 832px 832px; }
+[data-theme="sunrise"] .ls-sky { filter: none; }
+[data-theme="sunset"] .ls-sky { filter: saturate(1.08) brightness(.9); }
+[data-theme="night"] .ls-sky { filter: saturate(.75) brightness(.72); }
+[data-theme="night"] .ls-stars { opacity: 1; }
+[data-theme="night"] .ls-orb { background: radial-gradient(circle at 38% 36%, var(--orb-core) 0 30%, var(--orb-edge) 100%); }
+[data-theme="night"] .ls-orb::before, [data-theme="night"] .ls-orb::after { content: ""; position: absolute; border-radius: 50%; background: rgba(200,188,150,.35); }
+[data-theme="night"] .ls-orb::before { width: 9px; height: 9px; left: 26px; top: 12px; }
+[data-theme="night"] .ls-orb::after { width: 6px; height: 6px; left: 14px; top: 27px; }
+.ls-shooting { position: fixed; left: 0; top: 0; z-index: -2; width: 120px; height: 2px; border-radius: 2px; opacity: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.95)); transform-origin: 100% 50%; }
+.ls-fade { position: fixed; left: 0; right: 0; top: 0; height: 64px; z-index: 5; pointer-events: none; background: var(--fade);
+  backdrop-filter: blur(var(--blur-fade));
+  -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.ls-col { width: 100%; max-width: 354px; display: flex; flex-direction: column; gap: var(--space-4); }
+
+/* ---- glass and type ---- */
+.ls-card { width: 100%; max-width: 354px; background: var(--glass); border: 1px solid var(--glass-line); border-radius: var(--radius-card);
+  backdrop-filter: blur(var(--blur-glass)) saturate(150%);
+  box-shadow: var(--shadow-card); padding: var(--space-5);
+  /* A bare URL or other long token breaks inside the card instead of widening the page. */
+  overflow-wrap: anywhere; }
+.ls-label { font: 600 10.5px/1 var(--font-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--label); }
+.ls-title { font: 400 22px/1.15 var(--font-serif); color: var(--ink); margin: 0; }
+.ls-hair { height: 1px; background: var(--hairline); margin: 14px 0; border: 0; }
+.ls-muted { color: var(--muted); }
+.ls-row-title { font: 600 13.5px/1.3 var(--font-sans); color: var(--ink); }
+.ls-row-line { font: 400 11.5px/1.4 var(--font-sans); color: var(--muted); margin-top: 1px; }
+.ls-caption { font: 400 10.5px/1 var(--font-sans); color: var(--asof); letter-spacing: .01em; }
+.ls-on-sky { color: var(--ink); text-shadow: 0 1px 10px var(--fade); }
+
+/* ---- actions ---- */
+.ls-chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; background: var(--chip); border: 1px solid var(--chip-line);
+  border-radius: var(--radius-pill); font: 500 12.5px/1 var(--font-sans); color: var(--ink); text-decoration: none; white-space: nowrap; }
+.ls-btn-pink { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px; border-radius: var(--radius-pill); border: 0;
+  background: var(--brand-pink); color: var(--on-pink); font: 600 13.5px/1 var(--font-sans); box-shadow: var(--shadow-pink); text-decoration: none; cursor: pointer; }
+.ls-btn-strong { display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; width: 100%; border-radius: 16px; border: 0;
+  background: var(--strong-bg); color: var(--strong-fg); font: 600 14px/1 var(--font-sans); text-decoration: none; cursor: pointer; }
+.ls-play { width: 38px; height: 38px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--strong-bg); color: var(--strong-fg); border: 0; }
+.ls-btn-pink:focus-visible, .ls-btn-strong:focus-visible, .ls-chip:focus-visible, .ls-social:focus-visible, .ls-link:focus-visible, .ls-dock :is(a, button):focus-visible, .ls-play:focus-visible {
+  outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---- header ---- */
+.ls-header { display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; width: 100%; max-width: 354px; padding-top: 14px; }
+.ls-share { position: absolute; top: -6px; right: 0; width: 42px; height: 42px; border-radius: var(--radius-control); display: grid; place-items: center;
+  background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(18px); color: var(--ink); }
+.ls-avatar { width: 112px; height: 112px; border-radius: 50%; background: center/cover no-repeat; border: 3px solid rgba(255,255,255,.75);
+  box-shadow: 0 10px 30px rgba(63,39,113,.25), 0 0 0 8px rgba(255,255,255,.12); }
+.ls-name { font: 400 56px/1 var(--font-display); color: var(--ink); margin: 16px 0 0; letter-spacing: 1.5px; }
+.ls-handle { display: flex; align-items: center; gap: 8px; margin-top: 6px; font: 500 13px/1 var(--font-sans); color: var(--muted); }
+.ls-tag { height: 22px; padding: 0 8px; border-radius: 7px; display: inline-flex; align-items: center; gap: 3px; background: var(--chip); border: 1px solid var(--chip-line);
+  color: var(--ink); font: 700 11px/1 var(--font-sans); }
+.ls-tagline { font: 400 19.5px/1.3 var(--font-serif); color: var(--ink); margin: 14px 0 0; }
+.ls-bio { font: 400 14px/1.5 var(--font-sans); color: var(--body); margin: 6px 0 0; max-width: 290px; }
+.ls-socials { display: flex; gap: var(--space-3); margin: 18px 0 6px; }
+.ls-social { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); background: var(--chip); border: 1px solid var(--chip-line); backdrop-filter: blur(16px); }
+
+/* ---- oracle ---- */
+.ls-oracle-top { display: flex; gap: 16px; align-items: center; margin-top: 14px; }
+.ls-oracle-art { width: 84px; height: 120px; flex: none; border-radius: var(--radius-control); position: relative; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(150deg, var(--brand-pink-soft) 0%, var(--brand-pink) 34%, #9d86d8 70%, var(--brand-plum) 100%);
+  box-shadow: var(--shadow-art), inset 0 0 0 1px rgba(255,255,255,.4); }
+.ls-oracle-art::after { content: ""; position: absolute; inset: 6px; border-radius: 10px; border: 1px solid rgba(255,255,255,.55); }
+.ls-oracle-head { font: 400 33px/1 var(--font-display); color: var(--ink); letter-spacing: .5px; margin: 0; }
+.ls-oracle-hint { font: 400 13px/1.45 var(--font-sans); color: var(--muted); margin: 6px 0 0; }
+.ls-oracle-cta { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ls-oracle-ask { font: 400 17.5px/1.2 var(--font-serif); color: var(--ink); }
+.ls-oracle-price { font: 400 12px/1.4 var(--font-sans); color: var(--muted); margin-top: 3px; }
+.ls-oracle-drawn { font: 400 13.25px/1.5 var(--font-sans); color: var(--body); margin: 8px 0 0; }
+
+/* ---- now ---- */
+.ls-row-head { display: flex; align-items: baseline; justify-content: space-between; }
+.ls-view-all { display: inline-flex; align-items: center; gap: 3px; font: 600 12.5px/1 var(--font-sans); color: var(--label); text-decoration: none; }
+.ls-quest { display: flex; gap: 11px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--hairline); }
+.ls-quest:last-child { border-bottom: 0; }
+.ls-dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 5px; flex: none; box-shadow: 0 0 0 3px rgba(255,255,255,.18); }
+.ls-grow { flex: 1; min-width: 0; }
+.ls-arrow { color: var(--muted); margin-top: 2px; }
+.ls-item { font: 400 12px/1.45 var(--font-sans); color: var(--body); margin-top: 4px; }
+.ls-item:first-child { margin-top: 0; }
+.ls-item b { font-weight: 600; color: var(--ink); margin-right: 6px; }
+
+/* ---- journey ---- */
+.ls-copy { font: 400 13.25px/1.5 var(--font-sans); color: var(--body); margin: 8px 0 0; }
+.ls-email { display: flex; gap: var(--space-2); margin-top: 14px; }
+.ls-field { flex: 1; height: 44px; border-radius: var(--radius-control); padding: 0 14px; background: var(--glass-inset); border: 1px solid var(--hairline);
+  font: 400 13.5px/1 var(--font-sans); color: var(--ink); }
+.ls-field::placeholder { color: var(--muted); }
+.ls-go { width: 44px; height: 44px; border-radius: var(--radius-control); display: grid; place-items: center; background: var(--brand-pink); color: var(--on-pink); border: 0; }
+
+/* ---- app ---- */
+.ls-app { display: flex; gap: 14px; align-items: center; }
+.ls-app-icon { width: 68px; height: 68px; border-radius: var(--radius-icon); flex: none; background: center/cover no-repeat; box-shadow: var(--shadow-art), inset 0 0 0 1px rgba(255,255,255,.5); }
+.ls-app-meta { display: flex; gap: 6px; margin: 14px 0 12px; flex-wrap: wrap; }
+.ls-app-meta .ls-chip { height: 26px; font-size: 11.5px; padding: 0 10px; }
+
+/* ---- podcast ---- */
+.ls-pod { display: flex; gap: 14px; align-items: center; }
+.ls-pod-art { width: 84px; height: 84px; border-radius: 16px; flex: none; background: center/cover no-repeat; box-shadow: var(--shadow-art); }
+.ls-pod-row { display: flex; gap: 7px; align-items: center; margin-top: 14px; }
+.ls-pod-row .ls-chip { height: 34px; padding: 0 11px; font-size: 12px; gap: 5px; }
+
+/* ---- link row ---- */
+.ls-link { position: relative; display: flex; align-items: center; justify-content: center; height: 56px; padding: 0 18px; border-radius: var(--radius-link);
+  width: 100%; max-width: 354px; text-decoration: none; background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--shadow-card);
+  backdrop-filter: blur(var(--blur-glass)) saturate(150%); }
+.ls-link-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--ink); display: grid; }
+.ls-link-label { font: 500 14.5px/1 var(--font-sans); color: var(--ink); }
+
+/* ---- discord ---- */
+.ls-discord { padding: 0; overflow: hidden; }
+.ls-banner { height: 92px; position: relative; background: linear-gradient(120deg, var(--brand-pink-soft) 0%, #c8b6f2 45%, #6f58b8 100%) center/cover no-repeat; }
+.ls-badge { position: absolute; right: 12px; top: 12px; height: 26px; padding: 0 10px; border-radius: var(--radius-pill); display: inline-flex; align-items: center; gap: 6px;
+  background: var(--brand-ink); color: #fff; font: 600 11.5px/1 var(--font-sans); }
+.ls-d-body { padding: 0 18px 18px; }
+.ls-d-avatar { width: 76px; height: 76px; border-radius: 50%; margin-top: -38px; position: relative; background: center/cover no-repeat; border: 4px solid rgba(255,255,255,.85); }
+.ls-d-avatar::after { content: ""; position: absolute; right: -2px; bottom: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--status-online); border: 3px solid #fff; }
+.ls-d-name { display: flex; align-items: center; gap: 8px; margin-top: 10px; font: 700 18px/1 var(--font-sans); color: var(--ink); }
+.ls-d-status { display: flex; align-items: center; gap: 6px; margin-top: 7px; font: 400 12.5px/1 var(--font-sans); color: var(--muted); }
+.ls-d-status i { width: 8px; height: 8px; border-radius: 50%; background: var(--status-online); display: inline-block; }
+.ls-server { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 10px; border-radius: 18px; background: var(--glass-inset); border: 1px solid var(--hairline); }
+.ls-s-icon { width: 42px; height: 42px; border-radius: 13px; background: center/cover no-repeat; flex: none; }
+.ls-join { margin-left: auto; height: 32px; padding: 0 14px; border-radius: var(--radius-pill); display: inline-flex; align-items: center; background: var(--strong-bg); color: var(--strong-fg);
+  font: 600 12.5px/1 var(--font-sans); text-decoration: none; }
+
+/* ---- private ---- */
+.ls-pv { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hairline); }
+.ls-pv:last-of-type { border-bottom: 0; }
+.ls-tile { width: 34px; height: 34px; border-radius: var(--radius-tile); display: grid; place-items: center; background: var(--glass-inset); border: 1px solid var(--hairline); color: var(--ink); flex: none; }
+.ls-ask { display: inline-flex; align-items: center; gap: 4px; font: 600 12.5px/1 var(--font-sans); color: var(--label); text-decoration: none; }
+
+/* ---- footer ---- */
+.ls-footer { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.ls-pills { display: flex; gap: 8px; }
+.ls-seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--radius-pill); background: var(--chip); border: 1px solid var(--chip-line); }
+.ls-seg > * { height: 26px; padding: 0 11px; display: inline-flex; align-items: center; border-radius: var(--radius-pill); font: 500 12px/1 var(--font-sans); color: var(--muted); }
+.ls-seg > [aria-pressed="true"] { background: var(--strong-bg); color: var(--strong-fg); }
+.ls-made { font: 400 12px/1 var(--font-sans); }
+
+/* ---- dock ---- */
+.ls-dock { display: inline-flex; gap: 10px; padding: 9px; border-radius: var(--radius-card); background: var(--glass); border: 1px solid var(--glass-line);
+  backdrop-filter: blur(var(--blur-dock)) saturate(160%); box-shadow: var(--shadow-dock); }
+.ls-dock :is(a, button) { width: 50px; height: 50px; border-radius: var(--radius-icon); display: grid; place-items: center; color: var(--ink); background: var(--chip); border: 1px solid var(--chip-line); }
+.ls-dock .ls-dock__ambience[aria-pressed="true"] { background: var(--strong-bg); color: var(--strong-fg); border-color: transparent; }
+.ls-dock .ls-dock__ambience[aria-busy="true"] { opacity: .6; }
+.ls-dock .ls-primary { background: var(--brand-pink); color: var(--on-pink); border-color: transparent; }
+.ls-dock--fixed { position: fixed; left: 50%; bottom: calc(var(--space-6) + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 40; }
+
+/* ---- site additions ---- */
+.ls-chip--strong { background: var(--strong-bg); color: var(--strong-fg); border-color: transparent; }
+.ls-press { transition: transform 160ms ease, box-shadow 160ms ease; }
+.ls-press:active { transform: scale(.96); }
+@media (hover: hover) { .ls-press:hover { transform: translateY(-1px); } .ls-press:active { transform: scale(.96); } }
+.ls-seg > button { border: 0; background: transparent; cursor: pointer; }
+/* One centred column: 354px of content inside space-5 gutters (390px on a phone). */
+.ls-page { width: 100%; max-width: calc(354px + 2 * var(--space-5)); margin: 0 auto; padding: var(--page-top) var(--space-5) var(--page-bottom);
+  display: flex; flex-direction: column; gap: var(--space-4); }
+.ls-page--wide { max-width: calc(960px + 2 * var(--space-5)); }
+
+/* The header avatar is the live Discord avatar: a <picture>, not a background image. */
+.ls-avatar { display: block; overflow: hidden; }
+.ls-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ls-tag img { width: 14px; height: 14px; display: block; }
+.ls-share { cursor: pointer; }
+.ls-social, .ls-share, .ls-go, .ls-arrow { text-decoration: none; }
+.ls-go { cursor: pointer; flex: none; }
+.ls-go:disabled, .ls-email .ls-field:disabled { opacity: .6; cursor: default; }
+
+/* Avatar with decoration and status (the Discord card). */
+.ls-av { position: relative; width: var(--size, 112px); height: var(--size, 112px); flex: none; }
+.ls-av__img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 0 0 3px rgba(255,255,255,.75), var(--shadow-card); }
+.ls-av__deco { position: absolute; left: -10%; top: -10%; width: 120%; height: 120%; pointer-events: none; }
+.ls-av__deco img { width: 100%; height: 100%; display: block; }
+.ls-status { position: absolute; right: 4%; bottom: 4%; width: 24%; height: 24%; border-radius: 50%; background: var(--sc); box-shadow: 0 0 0 4px var(--glass-inset); }
+.ls-status--live::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ls-ping 2s cubic-bezier(0,0,.2,1) infinite; }
+
+/* The Daily Oracle: the art and text are one button; the card turns over in 3D. */
+.ls-oracle-btn { width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--radius-control); }
+.ls-oracle-stage { position: relative; display: block; width: 84px; height: 120px; flex: none; perspective: 700px; }
+.ls-oracle-flip { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
+.ls-oracle-flip > .ls-oracle-side { position: absolute; inset: 0; width: auto; height: auto; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.ls-oracle-face { display: grid; place-items: center; border-radius: var(--radius-control); transform: rotateY(180deg);
+  background: var(--brand-pink-soft); color: var(--brand-plum); box-shadow: var(--shadow-art), inset 0 0 0 1px rgba(255,255,255,.6); }
+.ls-oracle-face::after { content: ""; position: absolute; inset: 6px; border-radius: 10px; border: 1px solid var(--brand-plum); opacity: .5; }
+.ls-oracle-glyph { font-size: 32px; line-height: 1; }
+.ls-oracle-text { flex: 1; min-width: 0; display: grid; }
+.ls-oracle-side-text { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; }
+.ls-oracle-drawn { display: block; }
+
+/* Now: inline links in a quest's line, and linked titles. */
+.ls-quests { margin-top: 6px; }
+.ls-hair--now { margin: 2px 0 10px; }
+.ls-asof { margin-top: 10px; }
+.ls-quest-link { display: inline-block; text-decoration: none; }
+.ls-inline-link { color: var(--label); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.ls-arrow { display: grid; place-items: center; }
+@media (hover: hover) { .ls-quest-link:hover { text-decoration: underline; text-underline-offset: 3px; } }
+
+/* Join the journey. */
+.ls-join-error { margin-top: 8px; }
+.ls-join-done { margin-top: 14px; }

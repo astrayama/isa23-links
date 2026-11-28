@@ -2,12 +2,11 @@
 
 import { useId, useState } from "react";
 import { toast } from "sonner";
-import { site } from "@/lib/site";
-import { Button } from "./prism/glass";
+import { Icon } from "./live-sky/icons";
 
 /**
- * The "Ask for access" sheet's actions: message on Discord, send an email or
- * not now, plus a quiet "Have a passcode?" for people who already have one.
+ * The "Ask for access" sheet's actions: ask by email or not now, plus a quiet
+ * "Have a passcode?" for people who already have one.
  */
 export function AccessActions({
   link,
@@ -51,24 +50,24 @@ export function AccessActions({
 
   return (
     <>
-      <div className="pg-sheet__actions">
-        <Button variant="filled" icon="chat" href={site.discord.profile} external>
-          Message on Discord
-        </Button>
-        <Button icon="mail" onClick={onEmail}>
-          Send an email
-        </Button>
-        <Button onClick={onClose}>Not now</Button>
+      <div className="ls-sheet__actions">
+        <button type="button" className="ls-btn-strong ls-press" onClick={onEmail}>
+          <Icon name="mail" size={17} />
+          Ask by email
+        </button>
+        <button type="button" className="ls-chip ls-press" onClick={onClose}>
+          Not now
+        </button>
       </div>
 
       {showPasscode ? (
-        <form onSubmit={unlock} className="pg-form mt-4">
-          <label className="pg-field" htmlFor={`${id}-passcode`}>
-            <span className="pg-field__label footnote">Passcode for {link.label}</span>
+        <form onSubmit={unlock} className="ls-form ls-sheet__more">
+          <label className="ls-form__field" htmlFor={`${id}-passcode`}>
+            <span className="ls-field-label">Passcode for {link.label}</span>
             <input
               id={`${id}-passcode`}
               type="password"
-              className="pg-input"
+              className="ls-field"
               placeholder="Enter passcode"
               value={passcode}
               onChange={(e) => setPasscode(e.target.value)}
@@ -76,13 +75,14 @@ export function AccessActions({
               autoFocus
             />
           </label>
-          <Button type="submit" variant="tinted" icon="lock" disabled={loading || !passcode}>
+          <button type="submit" className="ls-btn-strong ls-press" disabled={loading || !passcode}>
+            <Icon name="lock" size={16} />
             {loading ? "Checking..." : "Unlock"}
-          </Button>
+          </button>
         </form>
       ) : (
-        <p className="pg-sheet__more footnote">
-          <button type="button" className="pg-link" aria-expanded={false} onClick={() => setShowPasscode(true)}>
+        <p className="ls-sheet__more">
+          <button type="button" className="ls-ask ls-textbtn" aria-expanded={false} onClick={() => setShowPasscode(true)}>
             Have a passcode?
           </button>
         </p>

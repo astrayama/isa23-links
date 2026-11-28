@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
-import { Button } from "./prism/glass";
+import { Icon } from "./live-sky/icons";
 
 const contactSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100),
@@ -23,17 +23,20 @@ const PURPOSES = [
   { value: "other", label: "Other" },
 ];
 
-/** The contact form, shown in the Contact sheet. `purpose` preselects the dropdown. */
-export function ContactForm({ purpose = "", onSent }: { purpose?: string; onSent: () => void }) {
+/** The contact form, shown in the Contact sheet. `purpose` preselects the dropdown; `message` prefills the message. */
+export function ContactForm({ purpose = "", message = "", onSent }: { purpose?: string; message?: string; onSent: () => void }) {
   const id = useId();
-  const [form, setForm] = useState({ name: "", email: "", purpose, message: "", company: "" });
+  const [form, setForm] = useState({ name: "", email: "", purpose, message, company: "" });
   const [submitting, setSubmitting] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const parsed = contactSchema.safeParse(form);
     if (!parsed.success) {
-      toast.error(parsed.error.issues[0].message);
+      // One glass toast instead of the browser's bubble, then take the person to that field.
+      const issue = parsed.error.issues[0];
+      toast.error(issue.message);
+      document.getElementById(`${id}-${String(issue.path[0])}`)?.focus();
       return;
     }
     setSubmitting(true);
@@ -55,7 +58,7 @@ export function ContactForm({ purpose = "", onSent }: { purpose?: string; onSent
   };
 
   return (
-    <form onSubmit={submit} className="pg-form">
+    <form onSubmit={submit} className="ls-form" noValidate>
       {/* honeypot */}
       <input
         type="text"
@@ -64,20 +67,20 @@ export function ContactForm({ purpose = "", onSent }: { purpose?: string; onSent
         autoComplete="off"
         value={form.company}
         onChange={(e) => setForm({ ...form, company: e.target.value })}
-        className="pg-hp"
+        className="ls-hp"
         aria-hidden="true"
       />
-      <label className="pg-field" htmlFor={`${id}-name`}>
-        <span className="pg-field__label footnote">Name</span>
-        <input id={`${id}-name`} className="pg-input" placeholder="Your name" autoComplete="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
+      <label className="ls-form__field" htmlFor={`${id}-name`}>
+        <span className="ls-field-label">Name</span>
+        <input id={`${id}-name`} className="ls-field" placeholder="Your name" autoComplete="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
       </label>
-      <label className="pg-field" htmlFor={`${id}-email`}>
-        <span className="pg-field__label footnote">Email</span>
-        <input id={`${id}-email`} className="pg-input" type="email" placeholder="your@email.com" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
+      <label className="ls-form__field" htmlFor={`${id}-email`}>
+        <span className="ls-field-label">Email</span>
+        <input id={`${id}-email`} className="ls-field" type="email" placeholder="your@email.com" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
       </label>
-      <label className="pg-field" htmlFor={`${id}-purpose`}>
-        <span className="pg-field__label footnote">Purpose</span>
-        <select id={`${id}-purpose`} className="pg-input" value={form.purpose} onChange={(e) => setForm({ ...form, purpose: e.target.value })} required>
+      <label className="ls-form__field" htmlFor={`${id}-purpose`}>
+        <span className="ls-field-label">Purpose</span>
+        <select id={`${id}-purpose`} className="ls-field" value={form.purpose} onChange={(e) => setForm({ ...form, purpose: e.target.value })} required>
           <option value="" disabled>
             Select a purpose
           </option>
@@ -88,13 +91,14 @@ export function ContactForm({ purpose = "", onSent }: { purpose?: string; onSent
           ))}
         </select>
       </label>
-      <label className="pg-field" htmlFor={`${id}-message`}>
-        <span className="pg-field__label footnote">Message</span>
-        <textarea id={`${id}-message`} className="pg-input" placeholder="Your message..." value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} required />
+      <label className="ls-form__field" htmlFor={`${id}-message`}>
+        <span className="ls-field-label">Message</span>
+        <textarea id={`${id}-message`} className="ls-field" placeholder="Your message..." value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} required />
       </label>
-      <Button type="submit" variant="filled" icon="send" disabled={submitting} className="mt-1 min-h-[50px] text-[17px]">
+      <button type="submit" className="ls-btn-strong ls-press" disabled={submitting}>
+        <Icon name="arrow-right" size={17} />
         {submitting ? "Sending..." : "Send message"}
-      </Button>
+      </button>
     </form>
   );
 }

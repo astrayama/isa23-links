@@ -1,18 +1,20 @@
 import { site, sameAs } from "@/lib/site";
-import { lockedLinks, primaryLinks, screenSageApps } from "@/lib/links";
+import { linkRows } from "@/lib/links";
 import { getDiscordProfile } from "@/lib/discord";
-import { getActiveQuests } from "@/lib/side-quests/fetch";
 import { getNowUpdated } from "@/lib/now-updated";
-import { ProfileHero } from "@/components/prism/hero";
-import { AppShelf } from "@/components/prism/apps";
-import { ListGroup, ListRow } from "@/components/prism/list";
-import { PodcastEmbed } from "@/components/podcast-embed";
-import { OracleCard } from "@/components/oracle-card";
-import { NowList, NowNotes, NowWidget, WritingWidget } from "@/components/now-strip";
-import { DiscordProfileCard } from "@/components/discord-profile-card";
-import { PageSettings } from "@/components/page-settings";
+import { getPodcastCover } from "@/lib/podcast";
+import { ProfileHeader } from "@/components/live-sky/profile-header";
+import { OracleCard } from "@/components/live-sky/oracle-card";
+import { NowCard } from "@/components/live-sky/now-card";
+import { JourneyCard } from "@/components/live-sky/journey-card";
+import { AppCard } from "@/components/live-sky/app-card";
+import { PodcastCard } from "@/components/live-sky/podcast-card";
+import { LinkRow } from "@/components/live-sky/link-row";
+import { DiscordCard } from "@/components/live-sky/discord-card";
+import { PrivateList } from "@/components/live-sky/private-list";
+import { FooterControls } from "@/components/live-sky/footer-controls";
 
-// Re-render at most hourly so the Now list picks up side-quest edits without a redeploy.
+// Re-render at most hourly so the Discord profile stays fresh.
 export const revalidate = 3600;
 
 const jsonLd = {
@@ -24,98 +26,31 @@ const jsonLd = {
   sameAs,
 };
 
+// Stagger order: the header's pieces are 0–4, then each card down the page.
+const LINKS_FROM = 10;
+
 export default async function Home() {
-  const [quests, profile, nowUpdated] = await Promise.all([
-    getActiveQuests(),
-    getDiscordProfile(),
-    getNowUpdated(),
-  ]);
+  const [profile, nowUpdated, cover] = await Promise.all([getDiscordProfile(), getNowUpdated(), getPodcastCover()]);
 
   return (
-    <main className="pg-page">
+    <main className="ls-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <ProfileHero
-        i={0}
-        name={site.name}
-        profile={profile}
-        tagline={site.heroTagline}
-        bio={site.bio}
-        meta={site.meta}
-      />
+      <ProfileHeader profile={profile} />
+      <OracleCard i={5} />
+      <NowCard updated={nowUpdated} i={6} />
+      <JourneyCard i={7} />
 
-      <div className="pg-widgets">
-        <PodcastEmbed i={1} />
-        <NowWidget i={2} quests={quests} />
-        <WritingWidget i={3} />
-        <OracleCard i={4} />
-      </div>
+      <AppCard i={8} />
+      <PodcastCard cover={cover} i={9} />
 
-      <AppShelf
-        i={5}
-        title="Screen Sage"
-        subtitle="videos, apps & the shop"
-        image="/img/screen-sage-avatar.jpg"
-        apps={screenSageApps}
-      />
+      {linkRows.map((link, n) => (
+        <LinkRow key={link.href} link={link} i={LINKS_FROM + n} />
+      ))}
 
-      <DiscordProfileCard i={6} profile={profile} />
-
-      <NowList i={7} quests={quests} />
-      <NowNotes i={8} updated={nowUpdated} />
-
-      <ListGroup i={9} header="Explore">
-        {primaryLinks.map((link) => (
-          <ListRow
-            key={link.href}
-            title={link.label}
-            subtitle={link.description}
-            glyph={link.glyph}
-            color={link.color}
-            href={link.href}
-            external={link.external}
-          />
-        ))}
-      </ListGroup>
-
-      <ListGroup
-        i={10}
-        header="Private"
-        footer="Some links are locked for privacy and safety. Feel free to ask me for access!"
-      >
-        {lockedLinks.map((link) => (
-          <ListRow
-            key={link.key}
-            title={link.label}
-            subtitle={link.hint}
-            glyph={link.glyph}
-            color={link.color}
-            locked
-            sheet={{ name: "access", link: { key: link.key, label: link.label } }}
-          />
-        ))}
-      </ListGroup>
-
-      <ListGroup i={11} header="Connect">
-        <ListRow
-          title="Contact"
-          subtitle="say hello, collaborate, or ask for access"
-          glyph="mail"
-          color="mint"
-          sheet={{ name: "contact" }}
-        />
-        <ListRow
-          title="Join the journey"
-          subtitle="new episodes, software & reflections"
-          glyph="send"
-          color="violet"
-          sheet={{ name: "journey" }}
-        />
-      </ListGroup>
-
-      <PageSettings />
-
-      <p className="pg-footnote footnote">⟡ made with cosmic energy by isa23 ⟡</p>
+      <DiscordCard profile={profile} i={14} />
+      <PrivateList i={15} />
+      <FooterControls i={16} />
     </main>
   );
 }

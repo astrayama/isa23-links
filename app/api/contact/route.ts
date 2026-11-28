@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { getResend, CONTACT_TO, CONTACT_FROM } from "@/lib/email";
-import { getClientIp } from "@/lib/rate-limit";
+import { createThrottle, getClientIp } from "@/lib/rate-limit";
 
 const schema = z.object({
   name: z.string().trim().min(1).max(100),
@@ -11,7 +11,7 @@ const schema = z.object({
 });
 
 // light per-IP throttle (10s between submissions)
-const lastSubmit = new Map<string, number>();
+const throttle = createThrottle(10_000);
 
 function escapeHtml(s: string) {
   return s.replace(/[&<>"']/g, (c) =>
@@ -38,12 +38,9 @@ export async function POST(req: Request) {
     return Response.json({ ok: true });
   }
 
-  const ip = getClientIp(req);
-  const now = Date.now();
-  if (now - (lastSubmit.get(ip) ?? 0) < 10_000) {
+  if (!throttle.allow(getClientIp(req))) {
     return Response.json({ error: "Please wait a moment before sending again." }, { status: 429 });
   }
-  lastSubmit.set(ip, now);
 
   const resend = getResend();
   const subject = `🕉️ isa23 hub — ${purpose} from ${name}`;

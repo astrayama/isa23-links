@@ -1,7 +1,7 @@
 import type { Config } from "tailwindcss";
 
-// Colours, type and radii come from the Prism Glass tokens in app/globals.css;
-// the glass components themselves live in app/prism.css.
+// Live Sky styles itself (app/live-sky/). Tailwind supplies the base reset, a few
+// utilities (sr-only) and font-sans for the toaster.
 export default {
   content: [
     "./app/**/*.{ts,tsx,mdx}",
@@ -13,29 +13,6 @@ export default {
     extend: {
       fontFamily: {
         sans: ["var(--font-sans)"],
-        rounded: ["var(--font-rounded)"],
-        serif: ["var(--font-serif)"],
-        gummy: ["var(--font-gummy)"],
-      },
-      colors: {
-        wall: "var(--wall)",
-        label: {
-          DEFAULT: "var(--label)",
-          2: "var(--label-2)",
-          3: "var(--label-3)",
-        },
-        accent: {
-          DEFAULT: "var(--accent)",
-          pink: "var(--accent-pink)",
-        },
-        separator: "var(--separator)",
-      },
-      borderRadius: {
-        xs: "var(--radius-xs)",
-        sm: "var(--radius-sm)",
-        md: "var(--radius-md)",
-        lg: "var(--radius-lg)",
-        xl: "var(--radius-xl)",
       },
     },
   },

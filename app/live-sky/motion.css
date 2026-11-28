@@ -1,0 +1,107 @@
+/* Live Sky motion: the living sky. Interaction motion (reveals, presses, sheets) is added
+   with the components that use it. Nothing here runs under prefers-reduced-motion, and
+   SkyProvider never adds html.sky-fade there. */
+
+/* Phase changes cross-fade every themed colour, the orb's place and size, the sky filter
+   and the stars. sky-fade is added one frame after load, so the first paint never fades. */
+html.sky-fade {
+  transition:
+    --glass 2s ease-in-out,
+    --glass-line 2s ease-in-out,
+    --glass-inset 2s ease-in-out,
+    --hairline 2s ease-in-out,
+    --chip 2s ease-in-out,
+    --chip-line 2s ease-in-out,
+    --fade 2s ease-in-out,
+    --ground 2s ease-in-out,
+    --ink 2s ease-in-out,
+    --body 2s ease-in-out,
+    --muted 2s ease-in-out,
+    --label 2s ease-in-out,
+    --asof 2s ease-in-out,
+    --strong-bg 2s ease-in-out,
+    --strong-fg 2s ease-in-out,
+    --sky-top 2s ease-in-out,
+    --sky-mid 2s ease-in-out,
+    --sky-low 2s ease-in-out,
+    --sky-bottom 2s ease-in-out,
+    --orb-core 2s ease-in-out,
+    --orb-edge 2s ease-in-out,
+    --orb-glow 2s ease-in-out,
+    --orb-halo 2s ease-in-out,
+    --orb-left 2s ease-in-out,
+    --orb-top 2s ease-in-out,
+    --orb-size 2s ease-in-out;
+}
+html.sky-fade .ls-sky { transition: filter 2s ease-in-out; }
+html.sky-fade .ls-stars { transition: opacity 2s ease-in-out; }
+
+/* The sun or moon's glow breathes, slowly. */
+@keyframes ls-breathe {
+  0%, 100% { transform: scale(1); opacity: .85; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+.ls-orb-glow { animation: ls-breathe 8s ease-in-out infinite; }
+
+/* Three star layers, each on its own twinkle, only while it's night. */
+@keyframes ls-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+[data-theme="night"] .ls-stars--a::before { animation: ls-twinkle 4s ease-in-out infinite; }
+[data-theme="night"] .ls-stars--b::before { animation: ls-twinkle 5.5s ease-in-out -1.3s infinite; }
+[data-theme="night"] .ls-stars--c::before { animation: ls-twinkle 7s ease-in-out -3.1s infinite; }
+
+/* The shooting star (.ls-shooting) is animated from SkyBackdrop with the Web Animations API. */
+
+/* ---- reveal ----
+   Content rises 16px into place, staggered by --i. html.js (set before first paint) runs it
+   for everything, so a page without JavaScript still ends up fully visible. Once
+   RevealObserver has marked what's on screen (is-in) it adds html.reveal-live, which holds
+   the rest back until each one scrolls into view; those rise with no stagger (is-late). */
+@keyframes ls-rise { from { opacity: 0; transform: translateY(16px); } }
+html.js .ls-reveal { animation: ls-rise .7s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i, 0) * 70ms + 80ms); }
+html.reveal-live .ls-reveal:not(.is-in) { opacity: 0; transform: translateY(16px); animation: none; }
+html.js .ls-reveal.is-late { animation-delay: 0s; }
+
+/* Discord status: online gently pings. */
+@keyframes ls-ping { 75%, 100% { transform: scale(2); opacity: 0; } }
+
+/* ---- oracle ----
+   The flip itself is a framer-motion spring (oracle-card.tsx). The text swaps with a
+   cross-fade; the first draw throws eight sparkles off the card and sweeps light across
+   Book once. */
+.ls-oracle-side-text { opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s; }
+.ls-oracle-side-text.is-shown { opacity: 1; visibility: visible; transition: opacity .4s ease .12s, visibility 0s; }
+
+.ls-sparks { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.ls-spark { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; opacity: 0;
+  background: #fff; box-shadow: 0 0 6px 2px var(--brand-pink);
+  animation: ls-spark .9s cubic-bezier(.2,.8,.2,1) calc(var(--n) * 30ms + 120ms) both; }
+.ls-spark:nth-child(even) { width: 4px; height: 4px; left: -2px; top: -2px; background: var(--brand-pink-soft); }
+@keyframes ls-spark {
+  0% { opacity: 0; transform: rotate(var(--a)) translateY(-10px) scale(.4); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(-78px) scale(1); }
+}
+
+.ls-btn-pink { position: relative; overflow: hidden; isolation: isolate; }
+.ls-btn-pink.is-shimmer::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent 25%, rgba(255,255,255,.6) 50%, transparent 75%);
+  animation: ls-shimmer 1.2s cubic-bezier(.4,0,.2,1) .35s both; }
+@keyframes ls-shimmer { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-orb-glow, .ls-stars::before, .ls-status--live::after { animation: none !important; }
+  .ls-shooting, .ls-sparks { display: none; }
+  html.js .ls-reveal { animation: none; }
+  .ls-btn-pink.is-shimmer::after { content: none; }
+  /* The oracle card cross-fades in place instead of turning over. These opacity fades are
+     the only transitions kept under reduced motion (globals.css stills everything else). */
+  .ls-oracle-flip { transform: none !important; }
+  .ls-oracle-flip > .ls-oracle-side { backface-visibility: visible; -webkit-backface-visibility: visible; transition: opacity .3s ease !important; }
+  .ls-oracle-face { transform: none; opacity: 0; }
+  .ls-oracle-btn[aria-pressed="true"] .ls-oracle-face { opacity: 1; }
+  .ls-oracle-btn[aria-pressed="true"] .ls-oracle-art { opacity: 0; }
+  .ls-oracle-side-text, .ls-oracle-side-text.is-shown { transition-duration: .3s !important; transition-delay: 0s !important; }
+}

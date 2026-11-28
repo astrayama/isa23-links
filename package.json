@@ -7,19 +7,18 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./lib/side-quests/resolve-ts.mjs --test \"lib/**/*.test.mjs\""
+    "stars": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./lib/test/resolve-ts.mjs scripts/generate-stars.mjs",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./lib/test/resolve-ts.mjs --test \"lib/**/*.test.mjs\""
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.16",
     "@vercel/analytics": "^2.0.1",
-    "clsx": "^2.1.1",
     "framer-motion": "^12.40.0",
     "next": "16.2.9",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "resend": "^6.12.4",
     "sonner": "^2.0.7",
-    "tailwind-merge": "^3.6.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {

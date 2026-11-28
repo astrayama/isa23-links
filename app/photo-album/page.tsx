@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BackLink } from "@/components/back-link";
+import { BackLink, PageHeader } from "@/components/live-sky/page-header";
 import { PhotoGallery } from "@/components/photo-gallery";
 
 export const metadata: Metadata = {
@@ -17,13 +17,10 @@ const jsonLd = {
 
 export default function PhotoAlbumPage() {
   return (
-    <main className="pg-page pg-page--wide">
+    <main className="ls-page ls-page--wide">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <BackLink />
-      <header className="pg-page-head pg-launch">
-        <p className="eyebrow text-accent">Photography</p>
-        <h1 className="large-title">Photo Album</h1>
-      </header>
+      <PageHeader label="Photography" title="Photo album" />
       <PhotoGallery />
     </main>
   );

@@ -2,27 +2,27 @@
 
 import type { CSSProperties } from "react";
 import { Toaster as Sonner, type ToasterProps } from "sonner";
-import { useMood } from "@/components/theme-provider";
+import { useSky } from "@/components/live-sky/sky";
 
-/** Toasts on thick Prism Glass, following Dawn/Dusk. */
+/** Toasts on Live Sky glass, dark when the sky is (sunset and night). */
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { mood } = useMood();
+  const { phase } = useSky();
   return (
     <Sonner
-      theme={mood === "dusk" ? "dark" : "light"}
+      theme={phase === "sunset" || phase === "night" ? "dark" : "light"}
       position="top-center"
       offset={60}
       style={
         {
-          "--normal-bg": "var(--glass-thick)",
-          "--normal-border": "var(--glass-outline)",
-          "--normal-text": "var(--label)",
-          "--border-radius": "var(--radius-md)",
+          "--normal-bg": "var(--glass)",
+          "--normal-border": "var(--glass-line)",
+          "--normal-text": "var(--ink)",
+          "--border-radius": "var(--radius-control)",
         } as CSSProperties
       }
       toastOptions={{
-        className: "font-sans !backdrop-blur-[36px] !backdrop-saturate-[1.8] !shadow-[var(--shadow-lift)]",
-        classNames: { description: "!text-[var(--label-2)]" },
+        className: "font-sans !backdrop-blur-[22px] !backdrop-saturate-150 !shadow-[var(--shadow-card)]",
+        classNames: { description: "!text-[var(--muted)]" },
       }}
       {...props}
     />

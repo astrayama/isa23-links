@@ -2,18 +2,14 @@
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import { site } from "@/lib/site";
-import { Sheet } from "./prism/sheet";
+import { Sheet } from "./live-sky/sheet";
 import { ContactForm } from "./contact-form";
-import { JourneyForm } from "./journey-form";
 import { AccessActions } from "./access-actions";
-import { Button } from "./prism/glass";
 
-// Every bottom sheet on the site, opened from rows, widgets and the dock.
+// Every bottom sheet on the site, opened from cards and the dock.
 export type SheetRequest =
   | { name: "podcast" }
-  | { name: "contact"; purpose?: string }
-  | { name: "journey" }
-  | { name: "shop" }
+  | { name: "contact"; purpose?: string; message?: string }
   | { name: "access"; link: { key: string; label: string } };
 
 type SheetsCtx = { open: (req: SheetRequest) => void; close: () => void };
@@ -30,10 +26,15 @@ export function SheetsProvider({ children }: { children: ReactNode }) {
   // Kept after closing so a sheet's content stays put while it slides away.
   const [accessLink, setAccessLink] = useState({ key: "", label: "" });
   const [purpose, setPurpose] = useState<string | undefined>();
+  // An access request names its link in the message, so Isa knows which one was asked for.
+  const [message, setMessage] = useState<string | undefined>();
 
   const open = useCallback((req: SheetRequest) => {
     if (req.name === "access") setAccessLink(req.link);
-    if (req.name === "contact") setPurpose(req.purpose);
+    if (req.name === "contact") {
+      setPurpose(req.purpose);
+      setMessage(req.message);
+    }
     setCurrent(req.name);
   }, []);
   const close = useCallback(() => setCurrent(null), []);
@@ -57,7 +58,7 @@ export function SheetsProvider({ children }: { children: ReactNode }) {
           height={352}
           loading="lazy"
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          className="block rounded-sm border-0 shadow-[var(--shadow-icon)]"
+          className="ls-sheet__embed"
         />
       </Sheet>
 
@@ -67,30 +68,7 @@ export function SheetsProvider({ children }: { children: ReactNode }) {
         title="Contact"
         text="say hello, collaborate, or ask for access"
       >
-        <ContactForm purpose={purpose} onSent={close} />
-      </Sheet>
-
-      <Sheet
-        open={current === "journey"}
-        onOpenChange={onOpenChange}
-        title="Join the journey"
-        text="Occasional dispatches from the seeker: new episodes, software, and stray thoughts on science & spirit."
-      >
-        <JourneyForm />
-      </Sheet>
-
-      <Sheet
-        open={current === "shop"}
-        onOpenChange={onOpenChange}
-        title="Coming soon on Shopify"
-        text="The Screen Sage shop is moving to Shopify. Join the journey to hear when it opens."
-      >
-        <div className="pg-sheet__actions">
-          <Button variant="filled" icon="send" onClick={() => open({ name: "journey" })}>
-            Get notified
-          </Button>
-          <Button onClick={close}>Not now</Button>
-        </div>
+        <ContactForm purpose={purpose} message={message} onSent={close} />
       </Sheet>
 
       <Sheet
@@ -101,7 +79,7 @@ export function SheetsProvider({ children }: { children: ReactNode }) {
       >
         <AccessActions
           link={accessLink}
-          onEmail={() => open({ name: "contact", purpose: "access" })}
+          onEmail={() => open({ name: "contact", purpose: "access", message: `Hi Isa! I'd like access to your ${accessLink.label}.` })}
           onClose={close}
         />
       </Sheet>

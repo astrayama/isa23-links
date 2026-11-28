@@ -2,7 +2,7 @@
 // whenever life shifts.
 //
 // Quests are hand-written here, shown in this order (keep it to 3 or 4). A
-// quest's `line` may hold [text](url) links. A quest without a `color` takes the
+// quest's `line` and an item's `value` may hold [text](url) links. A quest without a `color` takes the
 // palette colour for its position.
 //
 // No date to keep up to date: the card shows "As of <date>" from this file's
@@ -20,7 +20,7 @@ export const now: { quests: NowQuest[]; items: NowItem[] } = {
   items: [
     { label: "Watching", value: "The Remarried Empress | Talkville | Doomsday trailers" },
     { label: "Seeking", value: "kindred spirits + collaborators" },
-    { label: "Building", value: "Pantheon" },
+    { label: "Building", value: "Pantheon | [Shopify storefront](https://store.screenseiji.com)" },
   ],
 };
 

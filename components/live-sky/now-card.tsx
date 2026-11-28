@@ -6,6 +6,19 @@ import { site } from "@/lib/site";
 import { Icon } from "./icons";
 import { stagger } from "./stagger";
 
+/** Text from lib/now.ts with its [text](url) and bare links made clickable. */
+function InlineText({ text }: { text: string }) {
+  return parseInline(text).map((part, n) =>
+    part.href ? (
+      <a key={n} className="ls-inline-link" href={part.href} target="_blank" rel="noopener noreferrer">
+        {part.text}
+      </a>
+    ) : (
+      <Fragment key={n}>{part.text}</Fragment>
+    ),
+  );
+}
+
 /** What isa23 is up to: the quests in lib/now.ts, Watching / Seeking / Building, and when that file last changed. */
 export function NowCard({ updated, i = 6 }: { updated: Date | null; i?: number }) {
   return (
@@ -31,15 +44,7 @@ export function NowCard({ updated, i = 6 }: { updated: Date | null; i?: number }
                 <div className="ls-row-title">{quest.title}</div>
               )}
               <div className="ls-row-line">
-                {parseInline(quest.line).map((part, n) =>
-                  part.href ? (
-                    <a key={n} className="ls-inline-link" href={part.href} target="_blank" rel="noopener noreferrer">
-                      {part.text}
-                    </a>
-                  ) : (
-                    <Fragment key={n}>{part.text}</Fragment>
-                  ),
-                )}
+                <InlineText text={quest.line} />
               </div>
             </div>
             {quest.link && (
@@ -54,7 +59,7 @@ export function NowCard({ updated, i = 6 }: { updated: Date | null; i?: number }
       {now.items.map((item) => (
         <div className="ls-item" key={item.label}>
           <b>{item.label}</b>
-          {item.value}
+          <InlineText text={item.value} />
         </div>
       ))}
       {updated && <div className="ls-caption ls-asof">As of {formatAsOf(updated)}</div>}

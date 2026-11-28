@@ -3,7 +3,7 @@
    - the sky layers are fixed to the viewport instead of sitting in a .ls-stage;
    - the orb takes its place and size from --orb-left/--orb-top/--orb-size (tokens.css),
      and its glow lives on a separate .ls-orb-glow so it can breathe (motion.css);
-   - three star layers instead of one, faded by phase;
+   - three scattered star layers instead of one, faded by phase;
    - additions: .ls-press, .ls-chip--strong, .ls-page, .ls-page--wide, buttons in the dock
      and the Sky control, a site-wide focus ring. */
 html { background: var(--ground); }
@@ -21,9 +21,11 @@ body { margin: 0; font-family: var(--font-sans); color: var(--body); -webkit-fon
 .ls-orb-glow { box-shadow: 0 0 36px 14px var(--orb-glow), 0 0 160px 70px var(--orb-halo); }
 .ls-stars { z-index: -2; opacity: 0; }
 .ls-stars::before { content: ""; position: absolute; inset: 0; }
-.ls-stars--a::before { background: radial-gradient(circle, rgba(255,255,255,.9) 0 1px, rgba(255,255,255,0) 1.6px) 0 0 / 53px 61px; }
-.ls-stars--b::before { background: radial-gradient(circle, rgba(255,255,255,.6) 0 .8px, rgba(255,255,255,0) 1.4px) 21px 33px / 37px 43px; }
-.ls-stars--c::before { background: radial-gradient(circle, rgba(255,255,255,.75) 0 .9px, rgba(255,255,255,0) 1.5px) 9px 17px / 71px 83px; }
+/* Scattered fields in large tiles of different sizes, so the stars never line up
+   (lib/star-field.ts draws them; `npm run stars` after changing it). */
+.ls-stars--a::before { background: url(/img/stars-a.svg) 0 0 / 640px 640px; }
+.ls-stars--b::before { background: url(/img/stars-b.svg) 173px 291px / 512px 512px; }
+.ls-stars--c::before { background: url(/img/stars-c.svg) 409px 127px / 832px 832px; }
 [data-theme="sunrise"] .ls-sky { filter: none; }
 [data-theme="sunset"] .ls-sky { filter: saturate(1.08) brightness(.9); }
 [data-theme="night"] .ls-sky { filter: saturate(.75) brightness(.72); }

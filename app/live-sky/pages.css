@@ -123,6 +123,11 @@ img.ls-s-icon { object-fit: cover; display: block; }
 .ls-prose li::marker { color: var(--muted); }
 .ls-prose a { color: var(--label); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .ls-prose strong { font-weight: 600; color: var(--ink); }
+/* The essay's quoted verse, and the two "That = … / This = …" lines under it. */
+.ls-prose blockquote { padding-left: 14px; border-left: 2px solid var(--hairline); }
+.ls-prose blockquote p { font: var(--text-serif-prompt); color: var(--ink); }
+.ls-prose .ls-prose-eq { padding-left: 14px; }
+.ls-prose .ls-prose-eq + .ls-prose-eq { margin-top: 6px; }
 .ls-pv--link { text-decoration: none; color: inherit; border-bottom: 0; }
 .ls-pv--link .ls-row-title, .ls-pv--link .ls-row-line { display: block; }
 @media (hover: hover) { .ls-pv--link:hover .ls-row-title { text-decoration: underline; text-underline-offset: 3px; } }
